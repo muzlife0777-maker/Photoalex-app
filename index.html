@@ -3,24 +3,27 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>ALEX SLV</title>
+  <title>ALEX SLV — Atelier</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f3fbfb;
-      --bg-2: #e4f5f4;
-      --glass: rgba(255, 255, 255, 0.72);
-      --glass-strong: rgba(255, 255, 255, 0.9);
-      --glass-border: rgba(13, 148, 136, 0.18);
-      --glass-highlight: rgba(255, 255, 255, 0.95);
-      --text: #0b2629;
-      --muted: #4b6e72;
-      --teal: #0d9488;
-      --teal-dark: #0f766e;
-      --teal-soft: rgba(13, 148, 136, 0.14);
-      --aqua: #2dd4bf;
+      --paper: #f6f4f0;
+      --stone: #e7e3dc;
+      --taupe: #8d847b;
+      --espresso: #3b2d24;
+      --mocha: #6a5445;
+      --ink: #1f1b18;
+      --glass: rgba(255, 255, 255, 0.56);
+      --glass-strong: rgba(255, 255, 255, 0.78);
+      --line: rgba(59, 45, 36, 0.14);
+      --highlight: rgba(255, 255, 255, 0.9);
+      --font-serif: "Cormorant Garamond", "Didot", "Bodoni MT", Georgia, serif;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
-      --ease-spring: cubic-bezier(0.32, 0.72, 0, 1);
+      --spring: cubic-bezier(0.32, 0.72, 0, 1);
     }
 
     * {
@@ -32,62 +35,55 @@
 
     html, body {
       min-height: 100%;
-      background: linear-gradient(180deg, #f7fcfc 0%, #eaf7f6 55%, #dff2f0 100%);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(106, 84, 69, 0.14), transparent 42%),
+        radial-gradient(circle at 88% 24%, rgba(141, 132, 123, 0.18), transparent 46%),
+        linear-gradient(180deg, #faf8f5 0%, #efece6 58%, #e4ded5 100%);
+      color: var(--ink);
+      font-family: var(--font-sans);
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
     }
 
-    /* Фоновые бирюзовые ауры */
+    /* Тонкая японская сетка / ауры */
     .ambient {
       position: fixed;
       inset: 0;
       pointer-events: none;
-      overflow: hidden;
       z-index: 0;
+      overflow: hidden;
     }
 
     .orb {
       position: absolute;
       border-radius: 50%;
-      filter: blur(72px);
-      opacity: 0.75;
-      animation: floatOrb 14s ease-in-out infinite alternate;
+      filter: blur(80px);
+      animation: drift 16s ease-in-out infinite alternate;
     }
 
-    .orb-1 {
+    .orb-brown {
       width: 340px;
       height: 340px;
-      top: -90px;
-      right: -80px;
-      background: radial-gradient(circle, rgba(45, 212, 191, 0.42), transparent 72%);
+      top: -100px;
+      right: -90px;
+      background: rgba(106, 84, 69, 0.18);
     }
 
-    .orb-2 {
-      width: 290px;
-      height: 290px;
-      top: 38%;
-      left: -110px;
-      background: radial-gradient(circle, rgba(13, 148, 136, 0.24), transparent 72%);
-      animation-delay: -5s;
-    }
-
-    .orb-3 {
+    .orb-grey {
       width: 320px;
       height: 320px;
-      bottom: -120px;
-      right: 10%;
-      background: radial-gradient(circle, rgba(153, 246, 228, 0.75), transparent 72%);
-      animation-delay: -9s;
+      bottom: 8%;
+      left: -120px;
+      background: rgba(141, 132, 123, 0.22);
+      animation-delay: -7s;
     }
 
-    @keyframes floatOrb {
+    @keyframes drift {
       0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(-20px, 24px) scale(1.1); }
+      100% { transform: translate(-24px, 26px) scale(1.08); }
     }
 
-    /* Приветственная заставка */
+    /* Заставка */
     .splash {
       position: fixed;
       inset: 0;
@@ -96,78 +92,65 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      background: rgba(244, 252, 252, 0.88);
-      backdrop-filter: blur(32px) saturate(160%);
-      -webkit-backdrop-filter: blur(32px) saturate(160%);
-      transition: opacity 0.65s var(--ease), transform 0.65s var(--ease), visibility 0.65s;
+      gap: 10px;
+      background: rgba(246, 244, 240, 0.88);
+      backdrop-filter: blur(36px) saturate(150%);
+      -webkit-backdrop-filter: blur(36px) saturate(150%);
+      transition: opacity 0.7s var(--ease), transform 0.7s var(--ease), visibility 0.7s;
     }
 
     .splash.hide {
       opacity: 0;
-      transform: scale(1.04);
+      transform: scale(1.03);
       visibility: hidden;
       pointer-events: none;
     }
 
-    .splash-mark {
-      width: 84px;
-      height: 84px;
-      border-radius: 28px;
-      display: grid;
-      place-items: center;
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(204, 251, 241, 0.75));
-      border: 1px solid rgba(13, 148, 136, 0.25);
-      box-shadow:
-        0 20px 44px rgba(13, 148, 136, 0.18),
-        inset 0 1px 0 #ffffff;
-      margin-bottom: 18px;
-      animation: splashPop 0.9s var(--ease-spring) both;
-    }
-
-    .splash-mark span {
-      font-size: 24px;
-      font-weight: 700;
-      color: var(--teal-dark);
-      letter-spacing: -0.04em;
-    }
-
-    .splash-title {
-      font-size: 28px;
-      font-weight: 700;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--text);
-      animation: splashText 0.9s var(--ease) 0.12s both;
-    }
-
-    .splash-sub {
-      margin-top: 8px;
+    .splash-kanji {
       font-size: 13px;
-      letter-spacing: 0.12em;
-      color: var(--muted);
-      animation: splashText 0.9s var(--ease) 0.22s both;
+      letter-spacing: 0.45em;
+      color: var(--taupe);
+      animation: rise 0.9s var(--ease) both;
     }
 
-    @keyframes splashPop {
-      from { opacity: 0; transform: scale(0.84) translateY(14px); }
-      to { opacity: 1; transform: scale(1) translateY(0); }
+    .splash-brand {
+      font-family: var(--font-serif);
+      font-size: 46px;
+      font-weight: 400;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--espresso);
+      animation: rise 0.9s var(--ease) 0.12s both;
     }
 
-    @keyframes splashText {
-      from { opacity: 0; transform: translateY(10px); }
+    .splash-line {
+      width: 56px;
+      height: 1px;
+      background: var(--mocha);
+      margin-top: 6px;
+      animation: expandLine 1s var(--ease) 0.24s both;
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(12px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Контейнер */
+    @keyframes expandLine {
+      from { opacity: 0; transform: scaleX(0); }
+      to { opacity: 1; transform: scaleX(1); }
+    }
+
+    /* Каркас */
     .shell {
       position: relative;
       z-index: 1;
-      max-width: 560px;
+      max-width: 600px;
       margin: 0 auto;
       padding: calc(16px + env(safe-area-inset-top)) 16px calc(116px + env(safe-area-inset-bottom));
       opacity: 0;
       transform: translateY(12px);
-      transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
+      transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
     }
 
     .shell.ready {
@@ -177,87 +160,72 @@
 
     .glass {
       background: var(--glass);
-      backdrop-filter: blur(22px) saturate(160%);
-      -webkit-backdrop-filter: blur(22px) saturate(160%);
-      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(24px) saturate(155%);
+      -webkit-backdrop-filter: blur(24px) saturate(155%);
+      border: 1px solid var(--line);
       box-shadow:
-        0 12px 32px rgba(15, 118, 110, 0.08),
-        inset 0 1px 0 var(--glass-highlight);
+        0 14px 34px rgba(59, 45, 36, 0.06),
+        inset 0 1px 0 var(--highlight);
     }
 
     /* Шапка */
     .header {
-      border-radius: 26px;
-      padding: 22px 22px 20px;
-      margin-bottom: 14px;
+      border-radius: 24px;
+      padding: 24px 22px 22px;
+      margin-bottom: 12px;
     }
 
-    .header-top {
+    .eyebrow {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      align-items: center;
+      font-size: 10px;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--taupe);
       margin-bottom: 14px;
     }
 
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.06em;
+    .title {
+      font-family: var(--font-serif);
+      font-size: 48px;
+      font-weight: 400;
+      line-height: 0.96;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--teal-dark);
-      background: var(--teal-soft);
-      border: 1px solid rgba(13, 148, 136, 0.22);
+      color: var(--espresso);
+      margin-bottom: 12px;
     }
 
-    .pill-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--teal);
-      box-shadow: 0 0 8px rgba(13, 148, 136, 0.6);
+    .subtitle {
+      font-size: 13.5px;
+      font-weight: 300;
+      line-height: 1.6;
+      color: var(--mocha);
+      max-width: 44ch;
     }
 
-    .hero-title {
-      font-size: 38px;
-      font-weight: 700;
-      letter-spacing: -0.04em;
-      line-height: 1;
-      margin-bottom: 8px;
-    }
-
-    .hero-desc {
-      font-size: 15px;
-      line-height: 1.5;
-      color: var(--muted);
-    }
-
-    /* Вкладки */
+    /* Сегментированная навигация */
     .segmented {
       position: relative;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       padding: 4px;
-      border-radius: 20px;
-      margin-bottom: 16px;
+      border-radius: 18px;
+      margin-bottom: 14px;
     }
 
-    .seg-thumb {
+    .thumb {
       position: absolute;
       top: 4px;
       bottom: 4px;
       left: 4px;
       width: calc((100% - 8px) / 4);
-      border-radius: 16px;
-      background: linear-gradient(180deg, #ffffff, #e6faf8);
-      border: 1px solid rgba(13, 148, 136, 0.24);
-      box-shadow: 0 6px 16px rgba(13, 148, 136, 0.14);
-      transition: transform 0.42s var(--ease-spring);
+      border-radius: 14px;
+      background: var(--glass-strong);
+      border: 1px solid rgba(59, 45, 36, 0.16);
+      box-shadow: 0 4px 14px rgba(59, 45, 36, 0.08);
+      transition: transform 0.44s var(--spring);
       pointer-events: none;
     }
 
@@ -266,21 +234,21 @@
       z-index: 1;
       background: none;
       border: none;
-      color: var(--muted);
-      font-size: 12px;
-      font-weight: 500;
-      padding: 11px 4px;
-      border-radius: 16px;
+      padding: 10px 4px;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--taupe);
       cursor: pointer;
       transition: color 0.25s ease;
     }
 
     .seg-btn.active {
-      color: var(--text);
+      color: var(--espresso);
       font-weight: 600;
     }
 
-    /* Панели */
+    /* Вкладки */
     .panel {
       display: none;
       flex-direction: column;
@@ -289,13 +257,13 @@
 
     .panel.active {
       display: flex;
-      animation: panelEnter 0.46s var(--ease-spring) both;
+      animation: panelIn 0.5s var(--spring) both;
     }
 
-    @keyframes panelEnter {
+    @keyframes panelIn {
       from {
         opacity: 0;
-        transform: translateY(14px) scale(0.985);
+        transform: translateY(14px) scale(0.988);
         filter: blur(6px);
       }
       to {
@@ -306,16 +274,12 @@
     }
 
     .card {
-      border-radius: 24px;
+      border-radius: 22px;
       padding: 20px;
-      transition: transform 0.3s var(--ease-spring);
+      transition: transform 0.3s var(--spring);
     }
 
-    .card:active {
-      transform: scale(0.988);
-    }
-
-    .card-row {
+    .card-head {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
@@ -323,69 +287,124 @@
       margin-bottom: 8px;
     }
 
+    .card-kicker {
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--taupe);
+      margin-bottom: 4px;
+    }
+
     .card-title {
-      font-size: 18px;
-      font-weight: 600;
-      letter-spacing: -0.02em;
+      font-family: var(--font-serif);
+      font-size: 28px;
+      font-weight: 500;
+      line-height: 1.05;
+      color: var(--espresso);
     }
 
     .card-price {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--teal-dark);
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      color: var(--mocha);
       white-space: nowrap;
     }
 
-    .card-text {
-      font-size: 14px;
-      line-height: 1.55;
-      color: var(--muted);
+    .card-desc {
+      font-size: 13.5px;
+      font-weight: 300;
+      line-height: 1.62;
+      color: #4d433b;
       margin-bottom: 14px;
     }
 
-    .chips {
+    .meta-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 7px;
+      gap: 8px;
       margin-bottom: 14px;
     }
 
-    .chip {
-      padding: 6px 11px;
+    .meta-pill {
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: var(--espresso);
+      background: rgba(255, 255, 255, 0.55);
+      border: 1px solid var(--line);
+      padding: 5px 11px;
       border-radius: 999px;
-      font-size: 12px;
-      color: var(--teal-dark);
-      background: rgba(13, 148, 136, 0.09);
-      border: 1px solid rgba(13, 148, 136, 0.16);
     }
 
-    .btn-inline {
+    .btn-ghost {
       width: 100%;
       padding: 12px 16px;
-      border-radius: 16px;
-      border: 1px solid rgba(13, 148, 136, 0.25);
-      background: rgba(255, 255, 255, 0.85);
-      color: var(--teal-dark);
-      font-size: 14px;
-      font-weight: 600;
+      border-radius: 14px;
+      border: 1px solid rgba(59, 45, 36, 0.24);
+      background: rgba(255, 255, 255, 0.62);
+      color: var(--espresso);
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
       cursor: pointer;
-      transition: transform 0.2s var(--ease-spring), background 0.2s ease;
+      transition: background 0.25s ease, transform 0.2s var(--spring);
     }
 
-    .btn-inline:active {
+    .btn-ghost:active {
       transform: scale(0.98);
+      background: rgba(59, 45, 36, 0.08);
     }
 
-    /* Форма записи */
+    /* Reels карточки */
+    .reel-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 18px;
+      border-radius: 20px;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.28s var(--spring), background 0.25s ease;
+    }
+
+    .reel-item:active {
+      transform: scale(0.985);
+    }
+
+    .reel-code {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      color: var(--espresso);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .reel-sub {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--taupe);
+    }
+
+    .reel-arrow {
+      font-size: 13px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--mocha);
+      white-space: nowrap;
+    }
+
+    /* Форма */
     .field {
-      margin-bottom: 14px;
+      margin-bottom: 13px;
     }
 
     .field label {
       display: block;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--muted);
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--taupe);
       margin-bottom: 6px;
     }
 
@@ -393,99 +412,51 @@
     .field select,
     .field textarea {
       width: 100%;
-      padding: 13px 14px;
-      border-radius: 16px;
-      border: 1px solid rgba(13, 148, 136, 0.22);
-      background: rgba(255, 255, 255, 0.85);
-      color: var(--text);
-      font-size: 15px;
-      font-family: inherit;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--ink);
+      font-size: 14px;
+      font-family: var(--font-sans);
       outline: none;
     }
 
     .field input:focus,
     .field select:focus,
     .field textarea:focus {
-      border-color: var(--teal);
-      box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.14);
+      border-color: var(--mocha);
     }
 
     .field textarea {
-      min-height: 86px;
+      min-height: 82px;
       resize: vertical;
     }
 
-    .actions-col {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .btn-primary {
+    .btn-dark {
       width: 100%;
-      padding: 15px 18px;
-      border-radius: 18px;
-      border: none;
-      background: linear-gradient(180deg, #14b8a6, #0d9488);
-      color: #ffffff;
-      font-size: 15px;
-      font-weight: 600;
+      padding: 14px 18px;
+      border-radius: 16px;
+      border: 1px solid var(--espresso);
+      background: var(--espresso);
+      color: #f6f4f0;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
       cursor: pointer;
-      box-shadow: 0 10px 24px rgba(13, 148, 136, 0.28);
-      transition: transform 0.2s var(--ease-spring);
+      transition: transform 0.2s var(--spring), opacity 0.2s ease;
     }
 
-    .btn-primary:active {
-      transform: scale(0.98);
+    .btn-dark:active {
+      transform: scale(0.985);
     }
 
     .status {
-      margin-top: 12px;
-      font-size: 13px;
-      color: var(--teal-dark);
-      min-height: 18px;
-    }
-
-    .step {
-      display: grid;
-      grid-template-columns: 42px 1fr;
-      gap: 12px;
-      align-items: start;
-    }
-
-    .step-num {
-      width: 42px;
-      height: 42px;
-      border-radius: 14px;
-      display: grid;
-      place-items: center;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--teal-dark);
-      background: rgba(45, 212, 191, 0.18);
-      border: 1px solid rgba(13, 148, 136, 0.24);
-    }
-
-    .metrics {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-    }
-
-    .metric {
-      border-radius: 22px;
-      padding: 18px;
-    }
-
-    .metric-label {
+      margin-top: 10px;
       font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-
-    .metric-val {
-      font-size: 16px;
-      font-weight: 600;
+      color: var(--mocha);
+      min-height: 18px;
     }
 
     /* Нижний док */
@@ -500,238 +471,239 @@
     }
 
     .dock {
-      max-width: 528px;
+      max-width: 568px;
       margin: 0 auto;
-      padding: 8px;
-      border-radius: 28px;
+      padding: 7px;
+      border-radius: 24px;
       display: grid;
       grid-template-columns: 1fr auto;
       gap: 8px;
       pointer-events: auto;
     }
 
-    .dock-btn {
+    .dock-link {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      padding: 14px 18px;
-      border-radius: 21px;
+      padding: 13px 16px;
+      border-radius: 18px;
       text-decoration: none;
-      font-size: 14px;
-      font-weight: 600;
-      transition: transform 0.25s var(--ease-spring);
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      transition: transform 0.22s var(--spring);
     }
 
-    .dock-btn:active {
+    .dock-link:active {
       transform: scale(0.97);
     }
 
     .dock-primary {
-      background: linear-gradient(180deg, #14b8a6, #0d9488);
-      color: #fff;
-      box-shadow: 0 10px 24px rgba(13, 148, 136, 0.3);
+      background: var(--espresso);
+      color: #f6f4f0;
     }
 
     .dock-secondary {
-      background: rgba(255, 255, 255, 0.9);
-      color: var(--text);
-      border: 1px solid rgba(13, 148, 136, 0.22);
-      padding: 14px 16px;
+      background: rgba(255, 255, 255, 0.76);
+      color: var(--espresso);
+      border: 1px solid var(--line);
     }
   </style>
 </head>
 <body>
-  <!-- Приветственная заставка -->
+  <!-- Заставка -->
   <div class="splash" id="splash">
-    <div class="splash-mark"><span>AS</span></div>
-    <div class="splash-title">ALEX SLV</div>
-    <div class="splash-sub">Бело-бирюзовая студия</div>
+    <div class="splash-kanji">静寂 · 光 · 形</div>
+    <div class="splash-brand">ALEX SLV</div>
+    <div class="splash-line"></div>
   </div>
 
-  <!-- Бирюзовый фон -->
+  <!-- Фон -->
   <div class="ambient" aria-hidden="true">
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-    <div class="orb orb-3"></div>
+    <div class="orb orb-brown"></div>
+    <div class="orb orb-grey"></div>
   </div>
 
   <div class="shell" id="shell">
     <header class="glass header">
-      <div class="header-top">
-        <span class="pill"><span class="pill-dot"></span>Открыт к съемкам</span>
-        <span class="pill">ALEX SLV</span>
+      <div class="eyebrow">
+        <span>Tokyo-inspired Glass</span>
+        <span>Atelier 2026</span>
       </div>
-      <h1 class="hero-title">ALEX SLV</h1>
-      <p class="hero-desc">Светлый стеклянный интерфейс в бирюзовых тонах: форматы съемок, этапы работы и быстрая запись.</p>
+      <h1 class="title">ALEX SLV</h1>
+      <p class="subtitle">Визуальный дом и продакшн: Reels, фуд-съёмка, предметная и семейная съёмка, коллаборации.</p>
     </header>
 
     <div class="glass segmented" role="tablist">
-      <div class="seg-thumb" id="seg-thumb"></div>
-      <button class="seg-btn active" data-index="0" data-tab="services">Форматы</button>
-      <button class="seg-btn" data-index="1" data-tab="booking">Запись</button>
-      <button class="seg-btn" data-index="2" data-tab="process">Этапы</button>
-      <button class="seg-btn" data-index="3" data-tab="about">Инфо</button>
+      <div class="thumb" id="thumb"></div>
+      <button class="seg-btn active" data-index="0" data-tab="shoots">Съёмки</button>
+      <button class="seg-btn" data-index="1" data-tab="collab">Партнёрам</button>
+      <button class="seg-btn" data-index="2" data-tab="booking">Запись</button>
+      <button class="seg-btn" data-index="3" data-tab="reels">Reels</button>
     </div>
 
-    <div class="stage">
-      <!-- Форматы -->
-      <section class="panel active" id="panel-services">
+    <main>
+      <!-- 1. Форматы съёмок -->
+      <section class="panel active" id="panel-shoots">
         <article class="glass card">
-          <div class="card-row">
-            <div class="card-title">Индивидуальная</div>
-            <div class="card-price">от 5 000 ₽</div>
+          <div class="card-kicker">01 · Vertical Motion</div>
+          <div class="card-head">
+            <h2 class="card-title">Reels</h2>
+            <span class="card-price">от 9 000 ₽</span>
           </div>
-          <p class="card-text">Портретная серия в студии или на локации с подбором образов и аккуратной цветокоррекцией.</p>
-          <div class="chips">
-            <span class="chip">1 час</span>
-            <span class="chip">от 25 кадров</span>
-            <span class="chip">до 7 дней</span>
+          <p class="card-desc">Динамичные вертикальные ролики с продуманным светом, ритмом монтажа и чистотой кадра для соцсетей.</p>
+          <div class="meta-row">
+            <span class="meta-pill">Ритм &amp; свет</span>
+            <span class="meta-pill">3–5 роликов</span>
+            <span class="meta-pill">до 5 дней</span>
           </div>
-          <button class="btn-inline pick-service" data-service="Индивидуальная (от 5 000 ₽)">Выбрать для записи</button>
+          <button class="btn-ghost pick" data-tab="booking" data-value="Съёмка Reels">Записаться на Reels</button>
         </article>
 
         <article class="glass card">
-          <div class="card-row">
-            <div class="card-title">Editorial / Noir</div>
-            <div class="card-price">от 8 500 ₽</div>
+          <div class="card-kicker">02 · Gastronomy</div>
+          <div class="card-head">
+            <h2 class="card-title">Фуд-съёмка</h2>
+            <span class="card-price">от 8 500 ₽</span>
           </div>
-          <p class="card-text">Выразительный свет, глубокие акценты и ретушь ключевых кадров в журнальной подаче.</p>
-          <div class="chips">
-            <span class="chip">2 часа</span>
-            <span class="chip">от 40 кадров</span>
-            <span class="chip">до 10 дней</span>
+          <p class="card-desc">Съёмка для ресторанов, кофеен и локальных брендов: текстура, естественный свет, меню и кампании.</p>
+          <div class="meta-row">
+            <span class="meta-pill">Меню &amp; обложки</span>
+            <span class="meta-pill">Текстуры</span>
+            <span class="meta-pill">до 7 дней</span>
           </div>
-          <button class="btn-inline pick-service" data-service="Editorial / Noir (от 8 500 ₽)">Выбрать для записи</button>
+          <button class="btn-ghost pick" data-tab="booking" data-value="Фуд-съёмка">Записаться на фуд-съёмку</button>
         </article>
 
         <article class="glass card">
-          <div class="card-row">
-            <div class="card-title">Бренд-серия</div>
-            <div class="card-price">от 10 000 ₽</div>
+          <div class="card-kicker">03 · Object &amp; Still Life</div>
+          <div class="card-head">
+            <h2 class="card-title">Предметная съёмка</h2>
+            <span class="card-price">от 7 500 ₽</span>
           </div>
-          <p class="card-text">Визуальная серия для соцсетей, лукбуков и презентаций в едином стиле.</p>
-          <div class="chips">
-            <span class="chip">2–3 часа</span>
-            <span class="chip">по задаче</span>
-            <span class="chip">до 5 дней</span>
+          <p class="card-desc">Камерный натюрморт и каталожные кадры для объектов дизайна, косметики, керамики и одежды.</p>
+          <div class="meta-row">
+            <span class="meta-pill">Камень · дерево · стекло</span>
+            <span class="meta-pill">Коммерция</span>
+            <span class="meta-pill">до 5 дней</span>
           </div>
-          <button class="btn-inline pick-service" data-service="Бренд-серия (от 10 000 ₽)">Выбрать для записи</button>
+          <button class="btn-ghost pick" data-tab="booking" data-value="Предметная съёмка">Записаться на предметную</button>
+        </article>
+
+        <article class="glass card">
+          <div class="card-kicker">04 · Intimate Archive</div>
+          <div class="card-head">
+            <h2 class="card-title">Семейная съёмка</h2>
+            <span class="card-price">от 8 000 ₽</span>
+          </div>
+          <p class="card-desc">Тихие, честные истории о близости и времени — дома, на прогулке или в минималистичном зале.</p>
+          <div class="meta-row">
+            <span class="meta-pill">1.5–2 часа</span>
+            <span class="meta-pill">Живые эмоции</span>
+            <span class="meta-pill">до 10 дней</span>
+          </div>
+          <button class="btn-ghost pick" data-tab="booking" data-value="Семейная съёмка">Записаться на семейную</button>
         </article>
       </section>
 
-      <!-- Сделать запись -->
+      <!-- 2. Сотрудничество -->
+      <section class="panel" id="panel-collab">
+        <article class="glass card">
+          <div class="card-kicker">Collaboration</div>
+          <div class="card-head">
+            <h2 class="card-title">Сотрудничество</h2>
+            <span class="card-price">B2B / Brand</span>
+          </div>
+          <p class="card-desc">Открыт к долгосрочному визуальному сопровождению брендов, архитектурных пространств, гастропроектов и творческих команд.</p>
+          <div class="meta-row">
+            <span class="meta-pill">Лукбуки</span>
+            <span class="meta-pill">Запуски коллекций</span>
+            <span class="meta-pill">Контент-ретейнер</span>
+          </div>
+          <button class="btn-ghost pick" data-tab="booking" data-value="Сотрудничество / Контракт">Обсудить коллаборацию</button>
+        </article>
+
+        <article class="glass card">
+          <div class="card-kicker">Formats</div>
+          <p class="card-desc" style="margin-bottom:0;">
+            • Арт-дирекшн съёмочного дня и подбор реквизита<br />
+            • Серии кадров и Reels для рекламных размещений<br />
+            • Индивидуальные условия по лицензированию прав
+          </p>
+        </article>
+      </section>
+
+      <!-- 3. Сделать запись -->
       <section class="panel" id="panel-booking">
         <form class="glass card" id="booking-form">
-          <div class="card-title" style="margin-bottom: 12px;">Сделать запись</div>
+          <div class="card-kicker">Reservation</div>
+          <h2 class="card-title" style="margin-bottom:14px;">Сделать запись</h2>
 
           <div class="field">
-            <label for="client-name">Ваше имя</label>
-            <input id="client-name" type="text" placeholder="Например, Анна" required />
+            <label for="name">Имя или бренд</label>
+            <input id="name" type="text" placeholder="Например, Анна / Atelier" required />
           </div>
 
           <div class="field">
-            <label for="service-select">Формат съемки</label>
-            <select id="service-select">
-              <option value="Индивидуальная (от 5 000 ₽)">Индивидуальная (от 5 000 ₽)</option>
-              <option value="Editorial / Noir (от 8 500 ₽)">Editorial / Noir (от 8 500 ₽)</option>
-              <option value="Бренд-серия (от 10 000 ₽)">Бренд-серия (от 10 000 ₽)</option>
+            <label for="format">Направление</label>
+            <select id="format">
+              <option value="Съёмка Reels">Съёмка Reels</option>
+              <option value="Фуд-съёмка">Фуд-съёмка</option>
+              <option value="Предметная съёмка">Предметная съёмка</option>
+              <option value="Семейная съёмка">Семейная съёмка</option>
+              <option value="Сотрудничество / Контракт">Сотрудничество / Контракт</option>
             </select>
           </div>
 
           <div class="field">
-            <label for="shoot-date">Желаемая дата</label>
-            <input id="shoot-date" type="date" required />
+            <label for="date">Желаемая дата</label>
+            <input id="date" type="date" required />
           </div>
 
           <div class="field">
-            <label for="shoot-notes">Пожелания или локация</label>
-            <textarea id="shoot-notes" placeholder="Студия, идея, референсы или удобное время"></textarea>
+            <label for="notes">Задача и детали</label>
+            <textarea id="notes" placeholder="Локация, объём кадров или роликов, ссылки на референсы"></textarea>
           </div>
 
-          <div class="actions-col">
-            <button type="submit" class="btn-primary">Открыть заявку в Telegram</button>
-            <button type="button" class="btn-inline" id="copy-request">Скопировать текст заявки</button>
-          </div>
-
-          <div class="status" id="form-status"></div>
+          <button type="submit" class="btn-dark">Отправить в Telegram</button>
+          <button type="button" class="btn-ghost" id="copy-btn" style="margin-top:8px;">Скопировать заявку</button>
+          <div class="status" id="status"></div>
         </form>
       </section>
 
-      <!-- Этапы -->
-      <section class="panel" id="panel-process">
-        <article class="glass card step">
-          <div class="step-num">01</div>
+      <!-- 4. Видео / Reels -->
+      <section class="panel" id="panel-reels">
+        <a class="glass reel-item" href="https://www.instagram.com/reel/DfNPLjFMgzx/?cnvx=MXhoYXhyMGFjZG9jdw==" target="_blank" rel="noopener noreferrer">
           <div>
-            <div class="card-title" style="margin-bottom:4px;">Бриф и идея</div>
-            <p class="card-text" style="margin-bottom:0;">Согласуем формат, настроение, палитру и референсы.</p>
+            <div class="reel-code">Reel 01</div>
+            <div class="reel-sub">DfNPLjFMgzx · Motion</div>
           </div>
-        </article>
+          <span class="reel-arrow">Смотреть ↗</span>
+        </a>
 
-        <article class="glass card step">
-          <div class="step-num">02</div>
+        <a class="glass reel-item" href="https://www.instagram.com/reel/DeUyv7muXDJ/?jplx=MXZ3YXgyajA3MHRjYg==" target="_blank" rel="noopener noreferrer">
           <div>
-            <div class="card-title" style="margin-bottom:4px;">Подготовка</div>
-            <p class="card-text" style="margin-bottom:0;">Подбираем студию или локацию, фиксируем дату и время.</p>
+            <div class="reel-code">Reel 02</div>
+            <div class="reel-sub">DeUyv7muXDJ · Editorial</div>
           </div>
-        </article>
+          <span class="reel-arrow">Смотреть ↗</span>
+        </a>
 
-        <article class="glass card step">
-          <div class="step-num">03</div>
+        <a class="glass reel-item" href="https://www.instagram.com/reel/CyS2MYRo16E/?hvrq=MTVxdDI2am1maXFrcw==" target="_blank" rel="noopener noreferrer">
           <div>
-            <div class="card-title" style="margin-bottom:4px;">Съемка</div>
-            <p class="card-text" style="margin-bottom:0;">Работа со светом и композицией в спокойном темпе.</p>
+            <div class="reel-code">Reel 03</div>
+            <div class="reel-sub">CyS2MYRo16E · Archive</div>
           </div>
-        </article>
-
-        <article class="glass card step">
-          <div class="step-num">04</div>
-          <div>
-            <div class="card-title" style="margin-bottom:4px;">Отдача</div>
-            <p class="card-text" style="margin-bottom:0;">Цветокоррекция, ретушь и передача готовых кадров.</p>
-          </div>
-        </article>
+          <span class="reel-arrow">Смотреть ↗</span>
+        </a>
       </section>
-
-      <!-- Инфо -->
-      <section class="panel" id="panel-about">
-        <div class="metrics">
-          <div class="glass metric">
-            <div class="metric-label">Тема</div>
-            <div class="metric-val">Бело-бирюзовая</div>
-          </div>
-          <div class="glass metric">
-            <div class="metric-label">Сроки</div>
-            <div class="metric-val">5–10 дней</div>
-          </div>
-          <div class="glass metric">
-            <div class="metric-label">Формат</div>
-            <div class="metric-val">Студия / Выезд</div>
-          </div>
-          <div class="glass metric">
-            <div class="metric-label">Связь</div>
-            <div class="metric-val">TG &amp; IG</div>
-          </div>
-        </div>
-
-        <article class="glass card">
-          <div class="card-title" style="margin-bottom:6px;">Контакты и условия</div>
-          <p class="card-text" style="margin-bottom:0;">
-            Аренда студии и услуги стилиста при необходимости рассчитываются отдельно. Для быстрой связи используйте кнопки в нижнем доке.
-          </p>
-        </article>
-      </section>
-    </div>
+    </main>
   </div>
 
   <div class="dock-wrap">
     <div class="glass dock">
-      <a class="dock-btn dock-primary" href="https://t.me/Alexslv0999" target="_blank" rel="noopener noreferrer">
-        Telegram
-      </a>
-      <a class="dock-btn dock-secondary" href="https://www.instagram.com/alexslv.photographer?jplx=bHJsdnl4dG5nbzBz&utm_source=qr" target="_blank" rel="noopener noreferrer">
-        Instagram ↗
-      </a>
+      <a class="dock-link dock-primary" href="https://t.me/Alexslv0999" target="_blank" rel="noopener noreferrer">Telegram</a>
+      <a class="dock-link dock-secondary" href="https://www.instagram.com/alexslv.photographer?jplx=bHJsdnl4dG5nbzBz&utm_source=qr" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
     </div>
   </div>
 
@@ -742,94 +714,77 @@
     if (tg) {
       tg.ready();
       tg.expand();
-      if (tg.setHeaderColor) tg.setHeaderColor("#f3fbfb");
-      if (tg.setBackgroundColor) tg.setBackgroundColor("#f3fbfb");
+      if (tg.setHeaderColor) tg.setHeaderColor("#f6f4f0");
+      if (tg.setBackgroundColor) tg.setBackgroundColor("#f6f4f0");
     }
 
-    const splash = document.getElementById("splash");
-    const shell = document.getElementById("shell");
-
     setTimeout(() => {
-      splash.classList.add("hide");
-      shell.classList.add("ready");
+      document.getElementById("splash").classList.add("hide");
+      document.getElementById("shell").classList.add("ready");
     }, 1150);
 
-    const thumb = document.getElementById("seg-thumb");
-    const buttons = document.querySelectorAll(".seg-btn");
+    const thumb = document.getElementById("thumb");
+    const segButtons = document.querySelectorAll(".seg-btn");
     const panels = {
-      services: document.getElementById("panel-services"),
+      shoots: document.getElementById("panel-shoots"),
+      collab: document.getElementById("panel-collab"),
       booking: document.getElementById("panel-booking"),
-      process: document.getElementById("panel-process"),
-      about: document.getElementById("panel-about")
+      reels: document.getElementById("panel-reels")
     };
 
-    function openTab(tab) {
-      const targetBtn = Array.from(buttons).find((b) => b.dataset.tab === tab);
-      if (!targetBtn) return;
-      const index = Number(targetBtn.dataset.index);
+    function switchTab(tab) {
+      const btn = Array.from(segButtons).find((b) => b.dataset.tab === tab);
+      if (!btn) return;
+      const idx = Number(btn.dataset.index);
 
-      thumb.style.transform = `translateX(${index * 100}%)`;
-      buttons.forEach((b) => b.classList.remove("active"));
-      targetBtn.classList.add("active");
+      thumb.style.transform = `translateX(${idx * 100}%)`;
+      segButtons.forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
 
       Object.values(panels).forEach((p) => p.classList.remove("active"));
       panels[tab].classList.add("active");
 
-      if (tg && tg.HapticFeedback) {
-        tg.HapticFeedback.selectionChanged();
-      }
+      if (tg && tg.HapticFeedback) tg.HapticFeedback.selectionChanged();
     }
 
-    buttons.forEach((btn) => {
-      btn.addEventListener("click", () => openTab(btn.dataset.tab));
-    });
+    segButtons.forEach((btn) => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
 
-    const serviceSelect = document.getElementById("service-select");
-    document.querySelectorAll(".pick-service").forEach((btn) => {
+    const formatSelect = document.getElementById("format");
+    document.querySelectorAll(".pick").forEach((btn) => {
       btn.addEventListener("click", () => {
-        serviceSelect.value = btn.dataset.service;
-        openTab("booking");
+        formatSelect.value = btn.dataset.value;
+        switchTab("booking");
       });
     });
 
-    function buildRequestText() {
-      const name = document.getElementById("client-name").value.trim() || "Не указано";
-      const service = serviceSelect.value;
-      const date = document.getElementById("shoot-date").value || "Не указана";
-      const notes = document.getElementById("shoot-notes").value.trim() || "Без комментариев";
-
-      return [
-        "Запись — ALEX SLV",
-        `Имя: ${name}`,
-        `Формат: ${service}`,
-        `Дата: ${date}`,
-        `Детали: ${notes}`
-      ].join("\n");
+    function buildMessage() {
+      const name = document.getElementById("name").value.trim() || "Не указано";
+      const format = formatSelect.value;
+      const date = document.getElementById("date").value || "Не указана";
+      const notes = document.getElementById("notes").value.trim() || "Без деталей";
+      return `ALEX SLV — Заявка\nИмя/бренд: ${name}\nФормат: ${format}\nДата: ${date}\nДетали: ${notes}`;
     }
 
-    const statusEl = document.getElementById("form-status");
+    const status = document.getElementById("status");
 
-    document.getElementById("copy-request").addEventListener("click", async () => {
-      const text = buildRequestText();
+    document.getElementById("copy-btn").addEventListener("click", async () => {
       try {
-        await navigator.clipboard.writeText(text);
-        statusEl.textContent = "Текст заявки скопирован.";
+        await navigator.clipboard.writeText(buildMessage());
+        status.textContent = "Текст заявки скопирован.";
       } catch {
-        statusEl.textContent = "Не удалось скопировать автоматически — отправьте через Telegram.";
+        status.textContent = "Скопируйте вручную или отправьте в Telegram.";
       }
     });
 
     document.getElementById("booking-form").addEventListener("submit", (e) => {
       e.preventDefault();
-      const text = buildRequestText();
-      const shareUrl = `https://t.me/${TG_USERNAME}?text=${encodeURIComponent(text)}`;
-
+      const url = `https://t.me/${TG_USERNAME}?text=${encodeURIComponent(buildMessage())}`;
       if (tg && typeof tg.openTelegramLink === "function") {
-        tg.openTelegramLink(shareUrl);
+        tg.openTelegramLink(url);
       } else {
-        window.open(shareUrl, "_blank", "noopener,noreferrer");
+        window.open(url, "_blank", "noopener,noreferrer");
       }
-      statusEl.textContent = "Открыт чат с заявкой в Telegram.";
+      status.textContent = "Открыт диалог с заявкой в Telegram.";
     });
   </script>
 </body>
