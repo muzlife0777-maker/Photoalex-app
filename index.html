@@ -1,36 +1,91 @@
-const BRAND_NAME = "ALEX SLV";
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ALEX SLV — Фотограф</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root {
+      --bg: #0b0b0d;
+      --surface: #141418;
+      --surface-2: #1c1c22;
+      --text: #f5f5f7;
+      --muted: #9a9aa4;
+      --border: rgba(255, 255, 255, 0.1);
+      --accent: #7a1c28;
+      --accent-hover: #962332;
+      --radius: 16px;
+    }
 
-const PORTFOLIO_ITEMS = [
-  { id: 1, title: "Portrait 01", category: "Портреты", image: "./IMG_4974.png" },
-  { id: 2, title: "Portrait 02", category: "Портреты", image: "./IMG_4975.png" },
-  { id: 3, title: "Editorial 03", category: "Editorial", image: "./IMG_4976.png" },
-  { id: 4, title: "Editorial 04", category: "Editorial", image: "./IMG_4977.png" },
-  { id: 5, title: "Macro 05", category: "Макро", image: "./IMG_4978.png" },
-  { id: 6, title: "Macro 06", category: "Макро", image: "./IMG_4979.png" },
-  { id: 7, title: "Golden Hour 07", category: "Закаты", image: "./IMG_4980.png" },
-  { id: 8, title: "Golden Hour 08", category: "Закаты", image: "./IMG_4981.png" }
-];
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
 
-const REELS_LIST = [
-  {
-    id: "r1",
-    title: "Backstage & Light",
-    duration: "0:18",
-    cover: "./IMG_4982.png",
-    url: "https://instagram.com/"
-  },
-  {
-    id: "r2",
-    title: "Noir Frame Breakdown",
-    duration: "0:24",
-    cover: "./IMG_4983.png",
-    url: "https://youtube.com/shorts/"
-  },
-  {
-    id: "r3",
-    title: "Location Mood",
-    duration: "0:15",
-    cover: "./IMG_4984.png",
-    url: "https://t.me/"
-  }
-];
+    body {
+      margin: 0;
+      padding: 0 0 88px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", Roboto, sans-serif;
+      line-height: 1.45;
+    }
+
+    .app {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 18px 16px 24px;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .brand {
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .badge {
+      font-size: 11px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(122, 28, 40, 0.65);
+      background: rgba(122, 28, 40, 0.18);
+      color: #f3c6cc;
+      white-space: nowrap;
+    }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 14px;
+      scrollbar-width: none;
+    }
+
+    .filters::-webkit-scrollbar {
+      display: none;
+    }
+
+    .filter-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 7px 13
