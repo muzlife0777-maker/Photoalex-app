@@ -18,3 +18,460 @@
 
     * {
       box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Inter, sans-serif;
+      line-height: 1.5;
+      padding-bottom: 40px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Верхняя полоса */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 0 18px;
+      border-bottom: 1px solid var(--line);
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--text);
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+    }
+
+    /* Главный экран */
+    .hero {
+      padding: 36px 0 32px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero-label {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    .hero h1 {
+      font-size: 46px;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 0.95;
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      font-size: 15px;
+      color: var(--muted);
+      max-width: 38ch;
+      line-height: 1.55;
+    }
+
+    /* Навигация-переключатель */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .tab-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      padding: 15px 0;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      position: relative;
+      transition: color 0.2s ease;
+    }
+
+    .tab-btn.active {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .tab-btn.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 1.5px;
+      background: var(--accent);
+    }
+
+    /* Контент вкладок */
+    .panel {
+      display: none;
+      padding: 24px 0 12px;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Списки с тонкими линиями */
+    .list-item {
+      padding: 18px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .list-item:first-child {
+      padding-top: 4px;
+    }
+
+    .item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 6px;
+    }
+
+    .item-num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      color: var(--accent);
+      margin-right: 8px;
+    }
+
+    .item-title {
+      font-size: 17px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+    }
+
+    .item-price {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 14px;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .item-desc {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.5;
+      padding-left: 22px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 10px;
+      padding-left: 22px;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #a3a39e;
+    }
+
+    /* Блок принципов / информации */
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 6px;
+    }
+
+    .info-box {
+      border: 1px solid var(--line);
+      padding: 16px;
+      background: var(--surface);
+    }
+
+    .info-box-label {
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .info-box-val {
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    /* FAQ / Процесс */
+    .step-row {
+      display: grid;
+      grid-template-columns: 34px 1fr;
+      gap: 10px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .step-index {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      color: var(--accent);
+      padding-top: 2px;
+    }
+
+    .step-title {
+      font-size: 15px;
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+
+    .step-text {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Главная кнопка внизу */
+    .cta-wrap {
+      margin-top: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      padding: 16px 20px;
+      background: var(--text);
+      color: var(--bg);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border: 1px solid var(--text);
+    }
+
+    .btn-secondary {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      padding: 14px 20px;
+      background: transparent;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border: 1px solid var(--line);
+    }
+
+    .footer {
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <span>EST. 2020</span>
+      <span class="status"><span class="dot"></span>Открыт к съемкам</span>
+    </header>
+
+    <section class="hero">
+      <div class="hero-label">Photography &amp; Visual</div>
+      <h1>ALEX SLV</h1>
+      <p>Минималистичная и кинематографичная фотография. Работа со светом, тенью и формой без лишнего шума.</p>
+    </section>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="services">Услуги</button>
+      <button class="tab-btn" data-tab="process">Процесс</button>
+      <button class="tab-btn" data-tab="info">Инфо</button>
+    </nav>
+
+    <!-- Вкладка 1: Услуги и цены -->
+    <main id="services" class="panel active">
+      <div class="list-item">
+        <div class="item-head">
+          <div class="item-title"><span class="item-num">01</span>Индивидуальная</div>
+          <div class="item-price">от 5 000 ₽</div>
+        </div>
+        <div class="item-desc">Портретная серия в студии или на локации. Помощь с позированием, подбором образа и цветовой палитры.</div>
+        <div class="tags">
+          <span>1 час</span>
+          <span>25+ кадров</span>
+          <span>до 7 дней</span>
+        </div>
+      </div>
+
+      <div class="list-item">
+        <div class="item-head">
+          <div class="item-title"><span class="item-num">02</span>Editorial / Noir</div>
+          <div class="item-price">от 8 500 ₽</div>
+        </div>
+        <div class="item-desc">Журнальная подача с контрастным светом, глубокими тенями и детальной ретушью ключевых кадров.</div>
+        <div class="tags">
+          <span>2 часа</span>
+          <span>40+ кадров</span>
+          <span>до 10 дней</span>
+        </div>
+      </div>
+
+      <div class="list-item">
+        <div class="item-head">
+          <div class="item-title"><span class="item-num">03</span>Контент для бренда</div>
+          <div class="item-price">от 10 000 ₽</div>
+        </div>
+        <div class="item-desc">Визуальная серия для социальных сетей, лукбуков и презентаций в единой эстетике.</div>
+        <div class="tags">
+          <span>2–3 часа</span>
+          <span>по ТЗ</span>
+          <span>до 5 дней</span>
+        </div>
+      </div>
+    </main>
+
+    <!-- Вкладка 2: Как проходит работа -->
+    <main id="process" class="panel">
+      <div class="step-row">
+        <div class="step-index">01</div>
+        <div>
+          <div class="step-title">Обсуждение идеи</div>
+          <div class="step-text">Фиксируем задачу, настроение серии, свет и референсы в переписке.</div>
+        </div>
+      </div>
+
+      <div class="step-row">
+        <div class="step-index">02</div>
+        <div>
+          <div class="step-title">Подготовка и дата</div>
+          <div class="step-text">Согласуем локацию или студию, образы и закрепляем дату съемки.</div>
+        </div>
+      </div>
+
+      <div class="step-row">
+        <div class="step-index">03</div>
+        <div>
+          <div class="step-title">Съемка</div>
+          <div class="step-text">Спокойный процесс без спешки с фокусом на композицию и детали.</div>
+        </div>
+      </div>
+
+      <div class="step-row">
+        <div class="step-index">04</div>
+        <div>
+          <div class="step-title">Отбор и отдача</div>
+          <div class="step-text">Цветокоррекция, ретушь и передача готовых кадров в высоком разрешении.</div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Вкладка 3: Информация -->
+    <main id="info" class="panel">
+      <div class="info-grid">
+        <div class="info-box">
+          <div class="info-box-label">Направления</div>
+          <div class="info-box-val">Портрет, Editorial, Макро</div>
+        </div>
+        <div class="info-box">
+          <div class="info-box-label">Эстетика</div>
+          <div class="info-box-val">Минимализм и нуар</div>
+        </div>
+        <div class="info-box">
+          <div class="info-box-label">Отдача фото</div>
+          <div class="info-box-val">5–10 дней</div>
+        </div>
+        <div class="info-box">
+          <div class="info-box-label">Формат</div>
+          <div class="info-box-val">Студия / Локация</div>
+        </div>
+      </div>
+
+      <div class="list-item" style="margin-top: 12px; border-bottom: none;">
+        <div class="item-desc" style="padding-left: 0;">
+          Студия, визажист и аренда оборудования оплачиваются отдельно при необходимости. Исходники и сроки обсуждаются до начала съемки.
+        </div>
+      </div>
+    </main>
+
+    <div class="cta-wrap">
+      <a class="btn-primary" href="https://t.me/Alexslv0999_bot" target="_blank" rel="noopener noreferrer">
+        <span>Обсудить съемку</span>
+        <span>→</span>
+      </a>
+      <a class="btn-secondary" href="https://instagram.com" target="_blank" rel="noopener noreferrer">
+        <span>Instagram</span>
+        <span>↗</span>
+      </a>
+    </div>
+
+    <footer class="footer">
+      <span>ALEX SLV</span>
+      <span>2026</span>
+    </footer>
+  </div>
+
+  <script>
+    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+    if (tg) {
+      tg.ready();
+      tg.expand();
+      if (tg.setHeaderColor) tg.setHeaderColor("#080808");
+      if (tg.setBackgroundColor) tg.setBackgroundColor("#080808");
+    }
+
+    const buttons = document.querySelectorAll(".tab-btn");
+    const panels = document.querySelectorAll(".panel");
+
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.tab;
+        buttons.forEach((b) => b.classList.remove("active"));
+        panels.forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(target).classList.add("active");
+      });
+    });
+  </script>
+</body>
+</html>
