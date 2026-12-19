@@ -7,15 +7,18 @@
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
-      --bg: #050507;
-      --glass: rgba(255, 255, 255, 0.065);
-      --glass-strong: rgba(255, 255, 255, 0.11);
-      --glass-border: rgba(255, 255, 255, 0.14);
-      --glass-highlight: rgba(255, 255, 255, 0.24);
-      --text: #f5f5f7;
-      --muted: rgba(245, 245, 247, 0.64);
-      --accent: #9b1d30;
-      --accent-glow: rgba(155, 29, 48, 0.42);
+      --bg: #f3fbfb;
+      --bg-2: #e4f5f4;
+      --glass: rgba(255, 255, 255, 0.72);
+      --glass-strong: rgba(255, 255, 255, 0.9);
+      --glass-border: rgba(13, 148, 136, 0.18);
+      --glass-highlight: rgba(255, 255, 255, 0.95);
+      --text: #0b2629;
+      --muted: #4b6e72;
+      --teal: #0d9488;
+      --teal-dark: #0f766e;
+      --teal-soft: rgba(13, 148, 136, 0.14);
+      --aqua: #2dd4bf;
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
       --ease-spring: cubic-bezier(0.32, 0.72, 0, 1);
     }
@@ -29,15 +32,14 @@
 
     html, body {
       min-height: 100%;
-      background: var(--bg);
+      background: linear-gradient(180deg, #f7fcfc 0%, #eaf7f6 55%, #dff2f0 100%);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
       -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
       overflow-x: hidden;
     }
 
-    /* Фоновые стеклянные ауры */
+    /* Фоновые бирюзовые ауры */
     .ambient {
       position: fixed;
       inset: 0;
@@ -49,9 +51,8 @@
     .orb {
       position: absolute;
       border-radius: 50%;
-      filter: blur(80px);
-      opacity: 0.65;
-      transform: translate3d(0, 0, 0);
+      filter: blur(72px);
+      opacity: 0.75;
       animation: floatOrb 14s ease-in-out infinite alternate;
     }
 
@@ -59,16 +60,16 @@
       width: 340px;
       height: 340px;
       top: -90px;
-      left: -80px;
-      background: radial-gradient(circle, var(--accent-glow), transparent 70%);
+      right: -80px;
+      background: radial-gradient(circle, rgba(45, 212, 191, 0.42), transparent 72%);
     }
 
     .orb-2 {
-      width: 280px;
-      height: 280px;
-      top: 34%;
-      right: -110px;
-      background: radial-gradient(circle, rgba(255, 255, 255, 0.09), transparent 70%);
+      width: 290px;
+      height: 290px;
+      top: 38%;
+      left: -110px;
+      background: radial-gradient(circle, rgba(13, 148, 136, 0.24), transparent 72%);
       animation-delay: -5s;
     }
 
@@ -76,17 +77,17 @@
       width: 320px;
       height: 320px;
       bottom: -120px;
-      left: 15%;
-      background: radial-gradient(circle, rgba(122, 24, 40, 0.28), transparent 70%);
+      right: 10%;
+      background: radial-gradient(circle, rgba(153, 246, 228, 0.75), transparent 72%);
       animation-delay: -9s;
     }
 
     @keyframes floatOrb {
       0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(22px, -28px) scale(1.12); }
+      100% { transform: translate(-20px, 24px) scale(1.1); }
     }
 
-    /* Приветственная заставка (Splash) */
+    /* Приветственная заставка */
     .splash {
       position: fixed;
       inset: 0;
@@ -95,45 +96,47 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      background: rgba(5, 5, 7, 0.86);
-      backdrop-filter: blur(36px) saturate(160%);
-      -webkit-backdrop-filter: blur(36px) saturate(160%);
+      background: rgba(244, 252, 252, 0.88);
+      backdrop-filter: blur(32px) saturate(160%);
+      -webkit-backdrop-filter: blur(32px) saturate(160%);
       transition: opacity 0.65s var(--ease), transform 0.65s var(--ease), visibility 0.65s;
     }
 
     .splash.hide {
       opacity: 0;
-      transform: scale(1.05);
+      transform: scale(1.04);
       visibility: hidden;
       pointer-events: none;
     }
 
     .splash-mark {
-      width: 82px;
-      height: 82px;
-      border-radius: 26px;
+      width: 84px;
+      height: 84px;
+      border-radius: 28px;
       display: grid;
       place-items: center;
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.03));
-      border: 1px solid var(--glass-highlight);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(204, 251, 241, 0.75));
+      border: 1px solid rgba(13, 148, 136, 0.25);
       box-shadow:
-        0 20px 50px rgba(0, 0, 0, 0.55),
-        inset 0 1px 0 rgba(255, 255, 255, 0.35);
+        0 20px 44px rgba(13, 148, 136, 0.18),
+        inset 0 1px 0 #ffffff;
       margin-bottom: 18px;
       animation: splashPop 0.9s var(--ease-spring) both;
     }
 
     .splash-mark span {
       font-size: 24px;
-      font-weight: 600;
+      font-weight: 700;
+      color: var(--teal-dark);
       letter-spacing: -0.04em;
     }
 
     .splash-title {
       font-size: 28px;
-      font-weight: 600;
-      letter-spacing: 0.22em;
+      font-weight: 700;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
+      color: var(--text);
       animation: splashText 0.9s var(--ease) 0.12s both;
     }
 
@@ -174,12 +177,12 @@
 
     .glass {
       background: var(--glass);
-      backdrop-filter: blur(24px) saturate(165%);
-      -webkit-backdrop-filter: blur(24px) saturate(165%);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
       border: 1px solid var(--glass-border);
       box-shadow:
-        0 12px 36px rgba(0, 0, 0, 0.32),
-        inset 0 1px 0 rgba(255, 255, 255, 0.16);
+        0 12px 32px rgba(15, 118, 110, 0.08),
+        inset 0 1px 0 var(--glass-highlight);
     }
 
     /* Шапка */
@@ -193,6 +196,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
       margin-bottom: 14px;
     }
 
@@ -203,20 +207,20 @@
       padding: 6px 12px;
       border-radius: 999px;
       font-size: 11px;
-      font-weight: 500;
-      letter-spacing: 0.08em;
+      font-weight: 600;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: var(--text);
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--teal-dark);
+      background: var(--teal-soft);
+      border: 1px solid rgba(13, 148, 136, 0.22);
     }
 
     .pill-dot {
-      width: 6px;
-      height: 6px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
-      background: #ff4d67;
-      box-shadow: 0 0 10px #ff4d67;
+      background: var(--teal);
+      box-shadow: 0 0 8px rgba(13, 148, 136, 0.6);
     }
 
     .hero-title {
@@ -231,14 +235,13 @@
       font-size: 15px;
       line-height: 1.5;
       color: var(--muted);
-      max-width: 38ch;
     }
 
-    /* Вкладки с анимированным индикатором */
+    /* Вкладки */
     .segmented {
       position: relative;
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       padding: 4px;
       border-radius: 20px;
       margin-bottom: 16px;
@@ -249,11 +252,11 @@
       top: 4px;
       bottom: 4px;
       left: 4px;
-      width: calc((100% - 8px) / 3);
+      width: calc((100% - 8px) / 4);
       border-radius: 16px;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.08));
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+      background: linear-gradient(180deg, #ffffff, #e6faf8);
+      border: 1px solid rgba(13, 148, 136, 0.24);
+      box-shadow: 0 6px 16px rgba(13, 148, 136, 0.14);
       transition: transform 0.42s var(--ease-spring);
       pointer-events: none;
     }
@@ -264,10 +267,9 @@
       background: none;
       border: none;
       color: var(--muted);
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 500;
-      letter-spacing: -0.01em;
-      padding: 11px 8px;
+      padding: 11px 4px;
       border-radius: 16px;
       cursor: pointer;
       transition: color 0.25s ease;
@@ -278,11 +280,7 @@
       font-weight: 600;
     }
 
-    /* Панели и анимация перехода */
-    .stage {
-      position: relative;
-    }
-
+    /* Панели */
     .panel {
       display: none;
       flex-direction: column;
@@ -291,14 +289,14 @@
 
     .panel.active {
       display: flex;
-      animation: panelEnter 0.48s var(--ease-spring) both;
+      animation: panelEnter 0.46s var(--ease-spring) both;
     }
 
     @keyframes panelEnter {
       from {
         opacity: 0;
         transform: translateY(14px) scale(0.985);
-        filter: blur(8px);
+        filter: blur(6px);
       }
       to {
         opacity: 1;
@@ -310,11 +308,11 @@
     .card {
       border-radius: 24px;
       padding: 20px;
-      transition: transform 0.35s var(--ease-spring), border-color 0.3s ease;
+      transition: transform 0.3s var(--ease-spring);
     }
 
     .card:active {
-      transform: scale(0.985);
+      transform: scale(0.988);
     }
 
     .card-row {
@@ -333,8 +331,8 @@
 
     .card-price {
       font-size: 15px;
-      font-weight: 600;
-      color: #ff9aa8;
+      font-weight: 700;
+      color: var(--teal-dark);
       white-space: nowrap;
     }
 
@@ -349,15 +347,103 @@
       display: flex;
       flex-wrap: wrap;
       gap: 7px;
+      margin-bottom: 14px;
     }
 
     .chip {
       padding: 6px 11px;
       border-radius: 999px;
       font-size: 12px;
-      color: rgba(245, 245, 247, 0.85);
-      background: rgba(255, 255, 255, 0.055);
-      border: 1px solid rgba(255, 255, 255, 0.09);
+      color: var(--teal-dark);
+      background: rgba(13, 148, 136, 0.09);
+      border: 1px solid rgba(13, 148, 136, 0.16);
+    }
+
+    .btn-inline {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 16px;
+      border: 1px solid rgba(13, 148, 136, 0.25);
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--teal-dark);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s var(--ease-spring), background 0.2s ease;
+    }
+
+    .btn-inline:active {
+      transform: scale(0.98);
+    }
+
+    /* Форма записи */
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 16px;
+      border: 1px solid rgba(13, 148, 136, 0.22);
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--text);
+      font-size: 15px;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.14);
+    }
+
+    .field textarea {
+      min-height: 86px;
+      resize: vertical;
+    }
+
+    .actions-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 15px 18px;
+      border-radius: 18px;
+      border: none;
+      background: linear-gradient(180deg, #14b8a6, #0d9488);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(13, 148, 136, 0.28);
+      transition: transform 0.2s var(--ease-spring);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .status {
+      margin-top: 12px;
+      font-size: 13px;
+      color: var(--teal-dark);
+      min-height: 18px;
     }
 
     .step {
@@ -374,10 +460,10 @@
       display: grid;
       place-items: center;
       font-size: 13px;
-      font-weight: 600;
-      color: #ffb2bd;
-      background: rgba(155, 29, 48, 0.22);
-      border: 1px solid rgba(255, 154, 168, 0.24);
+      font-weight: 700;
+      color: var(--teal-dark);
+      background: rgba(45, 212, 191, 0.18);
+      border: 1px solid rgba(13, 148, 136, 0.24);
     }
 
     .metrics {
@@ -400,10 +486,9 @@
     .metric-val {
       font-size: 16px;
       font-weight: 600;
-      letter-spacing: -0.02em;
     }
 
-    /* Плавающий док внизу */
+    /* Нижний док */
     .dock-wrap {
       position: fixed;
       left: 0;
@@ -435,8 +520,7 @@
       text-decoration: none;
       font-size: 14px;
       font-weight: 600;
-      letter-spacing: -0.01em;
-      transition: transform 0.25s var(--ease-spring), background 0.25s ease;
+      transition: transform 0.25s var(--ease-spring);
     }
 
     .dock-btn:active {
@@ -444,16 +528,15 @@
     }
 
     .dock-primary {
-      background: linear-gradient(180deg, #b82339, #881628);
+      background: linear-gradient(180deg, #14b8a6, #0d9488);
       color: #fff;
-      border: 1px solid rgba(255, 182, 193, 0.28);
-      box-shadow: 0 10px 26px rgba(155, 29, 48, 0.45);
+      box-shadow: 0 10px 24px rgba(13, 148, 136, 0.3);
     }
 
     .dock-secondary {
-      background: rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.9);
       color: var(--text);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(13, 148, 136, 0.22);
       padding: 14px 16px;
     }
   </style>
@@ -463,10 +546,10 @@
   <div class="splash" id="splash">
     <div class="splash-mark"><span>AS</span></div>
     <div class="splash-title">ALEX SLV</div>
-    <div class="splash-sub">Visual &amp; Photography</div>
+    <div class="splash-sub">Бело-бирюзовая студия</div>
   </div>
 
-  <!-- Стеклянный фон -->
+  <!-- Бирюзовый фон -->
   <div class="ambient" aria-hidden="true">
     <div class="orb orb-1"></div>
     <div class="orb orb-2"></div>
@@ -477,32 +560,35 @@
     <header class="glass header">
       <div class="header-top">
         <span class="pill"><span class="pill-dot"></span>Открыт к съемкам</span>
-        <span class="pill">Просмотр</span>
+        <span class="pill">ALEX SLV</span>
       </div>
       <h1 class="hero-title">ALEX SLV</h1>
-      <p class="hero-desc">Чистая эстетика света, формы и композиции. Спокойный просмотр форматов, сроков и условий.</p>
+      <p class="hero-desc">Светлый стеклянный интерфейс в бирюзовых тонах: форматы съемок, этапы работы и быстрая запись.</p>
     </header>
 
     <div class="glass segmented" role="tablist">
       <div class="seg-thumb" id="seg-thumb"></div>
       <button class="seg-btn active" data-index="0" data-tab="services">Форматы</button>
-      <button class="seg-btn" data-index="1" data-tab="process">Этапы</button>
-      <button class="seg-btn" data-index="2" data-tab="about">Детали</button>
+      <button class="seg-btn" data-index="1" data-tab="booking">Запись</button>
+      <button class="seg-btn" data-index="2" data-tab="process">Этапы</button>
+      <button class="seg-btn" data-index="3" data-tab="about">Инфо</button>
     </div>
 
     <div class="stage">
+      <!-- Форматы -->
       <section class="panel active" id="panel-services">
         <article class="glass card">
           <div class="card-row">
             <div class="card-title">Индивидуальная</div>
             <div class="card-price">от 5 000 ₽</div>
           </div>
-          <p class="card-text">Камерная съемка в студии или на локации с подбором образов и аккуратной цветокоррекцией.</p>
+          <p class="card-text">Портретная серия в студии или на локации с подбором образов и аккуратной цветокоррекцией.</p>
           <div class="chips">
             <span class="chip">1 час</span>
             <span class="chip">от 25 кадров</span>
             <span class="chip">до 7 дней</span>
           </div>
+          <button class="btn-inline pick-service" data-service="Индивидуальная (от 5 000 ₽)">Выбрать для записи</button>
         </article>
 
         <article class="glass card">
@@ -510,12 +596,13 @@
             <div class="card-title">Editorial / Noir</div>
             <div class="card-price">от 8 500 ₽</div>
           </div>
-          <p class="card-text">Глубокий контраст, работа с тенью и ретушь ключевых кадров в журнальной подаче.</p>
+          <p class="card-text">Выразительный свет, глубокие акценты и ретушь ключевых кадров в журнальной подаче.</p>
           <div class="chips">
             <span class="chip">2 часа</span>
             <span class="chip">от 40 кадров</span>
             <span class="chip">до 10 дней</span>
           </div>
+          <button class="btn-inline pick-service" data-service="Editorial / Noir (от 8 500 ₽)">Выбрать для записи</button>
         </article>
 
         <article class="glass card">
@@ -523,21 +610,61 @@
             <div class="card-title">Бренд-серия</div>
             <div class="card-price">от 10 000 ₽</div>
           </div>
-          <p class="card-text">Целостный визуальный ряд для соцсетей, лукбуков и презентаций в едином ритме.</p>
+          <p class="card-text">Визуальная серия для соцсетей, лукбуков и презентаций в едином стиле.</p>
           <div class="chips">
             <span class="chip">2–3 часа</span>
             <span class="chip">по задаче</span>
             <span class="chip">до 5 дней</span>
           </div>
+          <button class="btn-inline pick-service" data-service="Бренд-серия (от 10 000 ₽)">Выбрать для записи</button>
         </article>
       </section>
 
+      <!-- Сделать запись -->
+      <section class="panel" id="panel-booking">
+        <form class="glass card" id="booking-form">
+          <div class="card-title" style="margin-bottom: 12px;">Сделать запись</div>
+
+          <div class="field">
+            <label for="client-name">Ваше имя</label>
+            <input id="client-name" type="text" placeholder="Например, Анна" required />
+          </div>
+
+          <div class="field">
+            <label for="service-select">Формат съемки</label>
+            <select id="service-select">
+              <option value="Индивидуальная (от 5 000 ₽)">Индивидуальная (от 5 000 ₽)</option>
+              <option value="Editorial / Noir (от 8 500 ₽)">Editorial / Noir (от 8 500 ₽)</option>
+              <option value="Бренд-серия (от 10 000 ₽)">Бренд-серия (от 10 000 ₽)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="shoot-date">Желаемая дата</label>
+            <input id="shoot-date" type="date" required />
+          </div>
+
+          <div class="field">
+            <label for="shoot-notes">Пожелания или локация</label>
+            <textarea id="shoot-notes" placeholder="Студия, идея, референсы или удобное время"></textarea>
+          </div>
+
+          <div class="actions-col">
+            <button type="submit" class="btn-primary">Открыть заявку в Telegram</button>
+            <button type="button" class="btn-inline" id="copy-request">Скопировать текст заявки</button>
+          </div>
+
+          <div class="status" id="form-status"></div>
+        </form>
+      </section>
+
+      <!-- Этапы -->
       <section class="panel" id="panel-process">
         <article class="glass card step">
           <div class="step-num">01</div>
           <div>
-            <div class="card-title" style="margin-bottom:4px;">Бриф и референсы</div>
-            <p class="card-text" style="margin-bottom:0;">Согласуем настроение, палитру, формат результата и задачу съемки.</p>
+            <div class="card-title" style="margin-bottom:4px;">Бриф и идея</div>
+            <p class="card-text" style="margin-bottom:0;">Согласуем формат, настроение, палитру и референсы.</p>
           </div>
         </article>
 
@@ -545,7 +672,7 @@
           <div class="step-num">02</div>
           <div>
             <div class="card-title" style="margin-bottom:4px;">Подготовка</div>
-            <p class="card-text" style="margin-bottom:0;">Выбираем студию или локацию, закрепляем дату и тайминг.</p>
+            <p class="card-text" style="margin-bottom:0;">Подбираем студию или локацию, фиксируем дату и время.</p>
           </div>
         </article>
 
@@ -553,7 +680,7 @@
           <div class="step-num">03</div>
           <div>
             <div class="card-title" style="margin-bottom:4px;">Съемка</div>
-            <p class="card-text" style="margin-bottom:0;">Точная работа со светом и направлением в кадре без лишней суеты.</p>
+            <p class="card-text" style="margin-bottom:0;">Работа со светом и композицией в спокойном темпе.</p>
           </div>
         </article>
 
@@ -561,16 +688,17 @@
           <div class="step-num">04</div>
           <div>
             <div class="card-title" style="margin-bottom:4px;">Отдача</div>
-            <p class="card-text" style="margin-bottom:0;">Финальный отбор, цветокоррекция, ретушь и передача кадров.</p>
+            <p class="card-text" style="margin-bottom:0;">Цветокоррекция, ретушь и передача готовых кадров.</p>
           </div>
         </article>
       </section>
 
+      <!-- Инфо -->
       <section class="panel" id="panel-about">
         <div class="metrics">
           <div class="glass metric">
-            <div class="metric-label">Стиль</div>
-            <div class="metric-val">Стекло и нуар</div>
+            <div class="metric-label">Тема</div>
+            <div class="metric-val">Бело-бирюзовая</div>
           </div>
           <div class="glass metric">
             <div class="metric-label">Сроки</div>
@@ -581,15 +709,15 @@
             <div class="metric-val">Студия / Выезд</div>
           </div>
           <div class="glass metric">
-            <div class="metric-label">Режим</div>
-            <div class="metric-val">Только просмотр</div>
+            <div class="metric-label">Связь</div>
+            <div class="metric-val">TG &amp; IG</div>
           </div>
         </div>
 
         <article class="glass card">
-          <div class="card-title" style="margin-bottom:6px;">Условия</div>
+          <div class="card-title" style="margin-bottom:6px;">Контакты и условия</div>
           <p class="card-text" style="margin-bottom:0;">
-            Аренда студии, работа стилиста и дополнительное оборудование рассчитываются отдельно по запросу.
+            Аренда студии и услуги стилиста при необходимости рассчитываются отдельно. Для быстрой связи используйте кнопки в нижнем доке.
           </p>
         </article>
       </section>
@@ -598,22 +726,24 @@
 
   <div class="dock-wrap">
     <div class="glass dock">
-      <a class="dock-btn dock-primary" href="https://t.me/Alexslv0999_bot" target="_blank" rel="noopener noreferrer">
-        Написать в Telegram
+      <a class="dock-btn dock-primary" href="https://t.me/Alexslv0999" target="_blank" rel="noopener noreferrer">
+        Telegram
       </a>
-      <a class="dock-btn dock-secondary" href="https://instagram.com" target="_blank" rel="noopener noreferrer">
-        IG ↗
+      <a class="dock-btn dock-secondary" href="https://www.instagram.com/alexslv.photographer?jplx=bHJsdnl4dG5nbzBz&utm_source=qr" target="_blank" rel="noopener noreferrer">
+        Instagram ↗
       </a>
     </div>
   </div>
 
   <script>
+    const TG_USERNAME = "Alexslv0999";
     const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+
     if (tg) {
       tg.ready();
       tg.expand();
-      if (tg.setHeaderColor) tg.setHeaderColor("#050507");
-      if (tg.setBackgroundColor) tg.setBackgroundColor("#050507");
+      if (tg.setHeaderColor) tg.setHeaderColor("#f3fbfb");
+      if (tg.setBackgroundColor) tg.setBackgroundColor("#f3fbfb");
     }
 
     const splash = document.getElementById("splash");
@@ -628,26 +758,78 @@
     const buttons = document.querySelectorAll(".seg-btn");
     const panels = {
       services: document.getElementById("panel-services"),
+      booking: document.getElementById("panel-booking"),
       process: document.getElementById("panel-process"),
       about: document.getElementById("panel-about")
     };
 
+    function openTab(tab) {
+      const targetBtn = Array.from(buttons).find((b) => b.dataset.tab === tab);
+      if (!targetBtn) return;
+      const index = Number(targetBtn.dataset.index);
+
+      thumb.style.transform = `translateX(${index * 100}%)`;
+      buttons.forEach((b) => b.classList.remove("active"));
+      targetBtn.classList.add("active");
+
+      Object.values(panels).forEach((p) => p.classList.remove("active"));
+      panels[tab].classList.add("active");
+
+      if (tg && tg.HapticFeedback) {
+        tg.HapticFeedback.selectionChanged();
+      }
+    }
+
     buttons.forEach((btn) => {
+      btn.addEventListener("click", () => openTab(btn.dataset.tab));
+    });
+
+    const serviceSelect = document.getElementById("service-select");
+    document.querySelectorAll(".pick-service").forEach((btn) => {
       btn.addEventListener("click", () => {
-        const index = Number(btn.dataset.index);
-        const tab = btn.dataset.tab;
-
-        thumb.style.transform = `translateX(${index * 100}%)`;
-        buttons.forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-
-        Object.values(panels).forEach((p) => p.classList.remove("active"));
-        panels[tab].classList.add("active");
-
-        if (tg && tg.HapticFeedback) {
-          tg.HapticFeedback.selectionChanged();
-        }
+        serviceSelect.value = btn.dataset.service;
+        openTab("booking");
       });
+    });
+
+    function buildRequestText() {
+      const name = document.getElementById("client-name").value.trim() || "Не указано";
+      const service = serviceSelect.value;
+      const date = document.getElementById("shoot-date").value || "Не указана";
+      const notes = document.getElementById("shoot-notes").value.trim() || "Без комментариев";
+
+      return [
+        "Запись — ALEX SLV",
+        `Имя: ${name}`,
+        `Формат: ${service}`,
+        `Дата: ${date}`,
+        `Детали: ${notes}`
+      ].join("\n");
+    }
+
+    const statusEl = document.getElementById("form-status");
+
+    document.getElementById("copy-request").addEventListener("click", async () => {
+      const text = buildRequestText();
+      try {
+        await navigator.clipboard.writeText(text);
+        statusEl.textContent = "Текст заявки скопирован.";
+      } catch {
+        statusEl.textContent = "Не удалось скопировать автоматически — отправьте через Telegram.";
+      }
+    });
+
+    document.getElementById("booking-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const text = buildRequestText();
+      const shareUrl = `https://t.me/${TG_USERNAME}?text=${encodeURIComponent(text)}`;
+
+      if (tg && typeof tg.openTelegramLink === "function") {
+        tg.openTelegramLink(shareUrl);
+      } else {
+        window.open(shareUrl, "_blank", "noopener,noreferrer");
+      }
+      statusEl.textContent = "Открыт чат с заявкой в Telegram.";
     });
   </script>
 </body>
