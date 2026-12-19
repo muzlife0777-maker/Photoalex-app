@@ -3,24 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>ALEX SLV — Atelier</title>
+  <title>ALEX SLV — Dark Glass</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --paper: #f6f4f0;
-      --stone: #e7e3dc;
-      --taupe: #8d847b;
-      --espresso: #3b2d24;
-      --mocha: #6a5445;
-      --ink: #1f1b18;
-      --glass: rgba(255, 255, 255, 0.56);
-      --glass-strong: rgba(255, 255, 255, 0.78);
-      --line: rgba(59, 45, 36, 0.14);
-      --highlight: rgba(255, 255, 255, 0.9);
-      --font-serif: "Cormorant Garamond", "Didot", "Bodoni MT", Georgia, serif;
+      --bg: #070709;
+      --glass: rgba(255, 255, 255, 0.06);
+      --glass-strong: rgba(255, 255, 255, 0.14);
+      --line: rgba(255, 255, 255, 0.13);
+      --highlight: rgba(255, 255, 255, 0.24);
+      --text: #f4f2ee;
+      --muted: rgba(244, 242, 238, 0.62);
+      --espresso: #5b4638;
+      --mocha: #b59e8c;
+      --font-serif: "Cormorant Garamond", "Didot", Georgia, serif;
       --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
       --spring: cubic-bezier(0.32, 0.72, 0, 1);
@@ -36,16 +35,16 @@
     html, body {
       min-height: 100%;
       background:
-        radial-gradient(circle at 12% 8%, rgba(106, 84, 69, 0.14), transparent 42%),
-        radial-gradient(circle at 88% 24%, rgba(141, 132, 123, 0.18), transparent 46%),
-        linear-gradient(180deg, #faf8f5 0%, #efece6 58%, #e4ded5 100%);
-      color: var(--ink);
+        radial-gradient(circle at 18% 6%, rgba(181, 158, 140, 0.14), transparent 44%),
+        radial-gradient(circle at 86% 26%, rgba(91, 70, 56, 0.22), transparent 48%),
+        linear-gradient(180deg, #09090b 0%, #060608 100%);
+      color: var(--text);
       font-family: var(--font-sans);
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
     }
 
-    /* Тонкая японская сетка / ауры */
+    /* Фоновые матовые ауры */
     .ambient {
       position: fixed;
       inset: 0;
@@ -57,30 +56,63 @@
     .orb {
       position: absolute;
       border-radius: 50%;
-      filter: blur(80px);
+      filter: blur(90px);
       animation: drift 16s ease-in-out infinite alternate;
     }
 
-    .orb-brown {
+    .orb-1 {
       width: 340px;
       height: 340px;
-      top: -100px;
-      right: -90px;
-      background: rgba(106, 84, 69, 0.18);
+      top: -110px;
+      right: -80px;
+      background: rgba(181, 158, 140, 0.14);
     }
 
-    .orb-grey {
+    .orb-2 {
       width: 320px;
       height: 320px;
-      bottom: 8%;
+      bottom: 10%;
       left: -120px;
-      background: rgba(141, 132, 123, 0.22);
+      background: rgba(91, 70, 56, 0.24);
       animation-delay: -7s;
     }
 
     @keyframes drift {
       0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(-24px, 26px) scale(1.08); }
+      100% { transform: translate(-22px, 24px) scale(1.08); }
+    }
+
+    /* Эффект вспышки фотоаппарата */
+    .flash-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 140;
+      pointer-events: none;
+      opacity: 0;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.98) 0%, rgba(244, 242, 238, 0.85) 38%, rgba(255, 255, 255, 0.45) 100%);
+    }
+
+    .flash-overlay.fire {
+      animation: cameraFlash 0.56s var(--ease) forwards;
+    }
+
+    .flash-overlay.subtle {
+      animation: cameraFlashSubtle 0.34s var(--ease) forwards;
+    }
+
+    @keyframes cameraFlash {
+      0% { opacity: 0; }
+      8% { opacity: 0.98; }
+      22% { opacity: 0.18; }
+      34% { opacity: 0.88; }
+      100% { opacity: 0; }
+    }
+
+    @keyframes cameraFlashSubtle {
+      0% { opacity: 0; }
+      14% { opacity: 0.48; }
+      100% { opacity: 0; }
     }
 
     /* Заставка */
@@ -93,10 +125,10 @@
       align-items: center;
       justify-content: center;
       gap: 10px;
-      background: rgba(246, 244, 240, 0.88);
+      background: rgba(7, 7, 9, 0.92);
       backdrop-filter: blur(36px) saturate(150%);
       -webkit-backdrop-filter: blur(36px) saturate(150%);
-      transition: opacity 0.7s var(--ease), transform 0.7s var(--ease), visibility 0.7s;
+      transition: opacity 0.65s var(--ease), transform 0.65s var(--ease), visibility 0.65s;
     }
 
     .splash.hide {
@@ -107,28 +139,28 @@
     }
 
     .splash-kanji {
-      font-size: 13px;
+      font-size: 12px;
       letter-spacing: 0.45em;
-      color: var(--taupe);
-      animation: rise 0.9s var(--ease) both;
+      color: var(--mocha);
+      animation: rise 0.85s var(--ease) both;
     }
 
     .splash-brand {
       font-family: var(--font-serif);
-      font-size: 46px;
+      font-size: 48px;
       font-weight: 400;
       letter-spacing: 0.24em;
       text-transform: uppercase;
-      color: var(--espresso);
-      animation: rise 0.9s var(--ease) 0.12s both;
+      color: var(--text);
+      animation: rise 0.85s var(--ease) 0.1s both;
     }
 
     .splash-line {
-      width: 56px;
+      width: 60px;
       height: 1px;
       background: var(--mocha);
       margin-top: 6px;
-      animation: expandLine 1s var(--ease) 0.24s both;
+      animation: expandLine 0.9s var(--ease) 0.2s both;
     }
 
     @keyframes rise {
@@ -150,7 +182,7 @@
       padding: calc(16px + env(safe-area-inset-top)) 16px calc(116px + env(safe-area-inset-bottom));
       opacity: 0;
       transform: translateY(12px);
-      transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
+      transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
     }
 
     .shell.ready {
@@ -160,18 +192,18 @@
 
     .glass {
       background: var(--glass);
-      backdrop-filter: blur(24px) saturate(155%);
-      -webkit-backdrop-filter: blur(24px) saturate(155%);
+      backdrop-filter: blur(26px) saturate(160%);
+      -webkit-backdrop-filter: blur(26px) saturate(160%);
       border: 1px solid var(--line);
       box-shadow:
-        0 14px 34px rgba(59, 45, 36, 0.06),
+        0 16px 38px rgba(0, 0, 0, 0.45),
         inset 0 1px 0 var(--highlight);
     }
 
     /* Шапка */
     .header {
       border-radius: 24px;
-      padding: 24px 22px 22px;
+      padding: 22px 22px 20px;
       margin-bottom: 12px;
     }
 
@@ -179,33 +211,51 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 10px;
       font-size: 10px;
-      letter-spacing: 0.26em;
+      letter-spacing: 0.22em;
       text-transform: uppercase;
-      color: var(--taupe);
+      color: var(--muted);
       margin-bottom: 14px;
+    }
+
+    .flash-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--line);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 0.2s var(--spring), background 0.2s ease;
+    }
+
+    .flash-btn:active {
+      transform: scale(0.95);
+      background: rgba(255, 255, 255, 0.2);
     }
 
     .title {
       font-family: var(--font-serif);
-      font-size: 48px;
+      font-size: 46px;
       font-weight: 400;
       line-height: 0.96;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: var(--espresso);
-      margin-bottom: 12px;
+      color: var(--text);
+      margin-bottom: 10px;
     }
 
     .subtitle {
       font-size: 13.5px;
       font-weight: 300;
       line-height: 1.6;
-      color: var(--mocha);
-      max-width: 44ch;
+      color: var(--muted);
     }
 
-    /* Сегментированная навигация */
+    /* Навигация */
     .segmented {
       position: relative;
       display: grid;
@@ -223,8 +273,8 @@
       width: calc((100% - 8px) / 4);
       border-radius: 14px;
       background: var(--glass-strong);
-      border: 1px solid rgba(59, 45, 36, 0.16);
-      box-shadow: 0 4px 14px rgba(59, 45, 36, 0.08);
+      border: 1px solid var(--highlight);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
       transition: transform 0.44s var(--spring);
       pointer-events: none;
     }
@@ -238,13 +288,13 @@
       font-size: 11px;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--taupe);
+      color: var(--muted);
       cursor: pointer;
       transition: color 0.25s ease;
     }
 
     .seg-btn.active {
-      color: var(--espresso);
+      color: var(--text);
       font-weight: 600;
     }
 
@@ -257,14 +307,14 @@
 
     .panel.active {
       display: flex;
-      animation: panelIn 0.5s var(--spring) both;
+      animation: panelIn 0.48s var(--spring) both;
     }
 
     @keyframes panelIn {
       from {
         opacity: 0;
         transform: translateY(14px) scale(0.988);
-        filter: blur(6px);
+        filter: blur(8px);
       }
       to {
         opacity: 1;
@@ -291,7 +341,7 @@
       font-size: 10px;
       letter-spacing: 0.22em;
       text-transform: uppercase;
-      color: var(--taupe);
+      color: var(--mocha);
       margin-bottom: 4px;
     }
 
@@ -300,7 +350,7 @@
       font-size: 28px;
       font-weight: 500;
       line-height: 1.05;
-      color: var(--espresso);
+      color: var(--text);
     }
 
     .card-price {
@@ -314,7 +364,7 @@
       font-size: 13.5px;
       font-weight: 300;
       line-height: 1.62;
-      color: #4d433b;
+      color: var(--muted);
       margin-bottom: 14px;
     }
 
@@ -328,8 +378,8 @@
     .meta-pill {
       font-size: 11px;
       letter-spacing: 0.08em;
-      color: var(--espresso);
-      background: rgba(255, 255, 255, 0.55);
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.06);
       border: 1px solid var(--line);
       padding: 5px 11px;
       border-radius: 999px;
@@ -339,9 +389,9 @@
       width: 100%;
       padding: 12px 16px;
       border-radius: 14px;
-      border: 1px solid rgba(59, 45, 36, 0.24);
-      background: rgba(255, 255, 255, 0.62);
-      color: var(--espresso);
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--text);
       font-size: 11px;
       letter-spacing: 0.18em;
       text-transform: uppercase;
@@ -351,10 +401,9 @@
 
     .btn-ghost:active {
       transform: scale(0.98);
-      background: rgba(59, 45, 36, 0.08);
+      background: rgba(255, 255, 255, 0.16);
     }
 
-    /* Reels карточки */
     .reel-item {
       display: flex;
       justify-content: space-between;
@@ -364,7 +413,7 @@
       border-radius: 20px;
       text-decoration: none;
       color: inherit;
-      transition: transform 0.28s var(--spring), background 0.25s ease;
+      transition: transform 0.28s var(--spring);
     }
 
     .reel-item:active {
@@ -374,7 +423,7 @@
     .reel-code {
       font-family: var(--font-serif);
       font-size: 24px;
-      color: var(--espresso);
+      color: var(--text);
       line-height: 1;
       margin-bottom: 4px;
     }
@@ -383,18 +432,17 @@
       font-size: 11px;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--taupe);
+      color: var(--muted);
     }
 
     .reel-arrow {
-      font-size: 13px;
-      letter-spacing: 0.14em;
+      font-size: 12px;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--mocha);
       white-space: nowrap;
     }
 
-    /* Форма */
     .field {
       margin-bottom: 13px;
     }
@@ -404,7 +452,7 @@
       font-size: 10px;
       letter-spacing: 0.2em;
       text-transform: uppercase;
-      color: var(--taupe);
+      color: var(--muted);
       margin-bottom: 6px;
     }
 
@@ -415,11 +463,16 @@
       padding: 12px 14px;
       border-radius: 14px;
       border: 1px solid var(--line);
-      background: rgba(255, 255, 255, 0.72);
-      color: var(--ink);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
       font-size: 14px;
       font-family: var(--font-sans);
       outline: none;
+    }
+
+    .field select option {
+      background: #121216;
+      color: var(--text);
     }
 
     .field input:focus,
@@ -433,22 +486,22 @@
       resize: vertical;
     }
 
-    .btn-dark {
+    .btn-light {
       width: 100%;
       padding: 14px 18px;
       border-radius: 16px;
-      border: 1px solid var(--espresso);
-      background: var(--espresso);
-      color: #f6f4f0;
+      border: 1px solid var(--highlight);
+      background: rgba(244, 242, 238, 0.92);
+      color: #09090b;
       font-size: 11px;
-      font-weight: 500;
+      font-weight: 600;
       letter-spacing: 0.22em;
       text-transform: uppercase;
       cursor: pointer;
-      transition: transform 0.2s var(--spring), opacity 0.2s ease;
+      transition: transform 0.2s var(--spring);
     }
 
-    .btn-dark:active {
+    .btn-light:active {
       transform: scale(0.985);
     }
 
@@ -499,18 +552,29 @@
     }
 
     .dock-primary {
-      background: var(--espresso);
-      color: #f6f4f0;
+      background: rgba(244, 242, 238, 0.92);
+      color: #09090b;
+      font-weight: 600;
     }
 
     .dock-secondary {
-      background: rgba(255, 255, 255, 0.76);
-      color: var(--espresso);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
       border: 1px solid var(--line);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .flash-overlay, .orb, .splash, .shell, .panel {
+        animation: none !important;
+        transition: none !important;
+      }
     }
   </style>
 </head>
 <body>
+  <!-- Вспышка фотоаппарата -->
+  <div class="flash-overlay" id="flash" aria-hidden="true"></div>
+
   <!-- Заставка -->
   <div class="splash" id="splash">
     <div class="splash-kanji">静寂 · 光 · 形</div>
@@ -518,20 +582,20 @@
     <div class="splash-line"></div>
   </div>
 
-  <!-- Фон -->
+  <!-- Матовый фон -->
   <div class="ambient" aria-hidden="true">
-    <div class="orb orb-brown"></div>
-    <div class="orb orb-grey"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
   </div>
 
   <div class="shell" id="shell">
     <header class="glass header">
       <div class="eyebrow">
-        <span>Tokyo-inspired Glass</span>
-        <span>Atelier 2026</span>
+        <span>Dark Glass · Shutter</span>
+        <button class="flash-btn" id="trigger-flash" type="button">Вспышка</button>
       </div>
       <h1 class="title">ALEX SLV</h1>
-      <p class="subtitle">Визуальный дом и продакшн: Reels, фуд-съёмка, предметная и семейная съёмка, коллаборации.</p>
+      <p class="subtitle">Тёмное матовое стекло, свет и форма: Reels, фуд-съёмка, предметная, семейная и индивидуальная съёмка.</p>
     </header>
 
     <div class="glass segmented" role="tablist">
@@ -543,66 +607,76 @@
     </div>
 
     <main>
-      <!-- 1. Форматы съёмок -->
+      <!-- 1. Съёмки -->
       <section class="panel active" id="panel-shoots">
         <article class="glass card">
           <div class="card-kicker">01 · Vertical Motion</div>
           <div class="card-head">
             <h2 class="card-title">Reels</h2>
-            <span class="card-price">от 9 000 ₽</span>
+            <span class="card-price">от 1 500 ₽</span>
           </div>
-          <p class="card-desc">Динамичные вертикальные ролики с продуманным светом, ритмом монтажа и чистотой кадра для соцсетей.</p>
+          <p class="card-desc">Вертикальные ролики с акцентом на свет, ритм и чистую подачу для соцсетей.</p>
           <div class="meta-row">
             <span class="meta-pill">Ритм &amp; свет</span>
-            <span class="meta-pill">3–5 роликов</span>
-            <span class="meta-pill">до 5 дней</span>
+            <span class="meta-pill">Монтаж</span>
           </div>
-          <button class="btn-ghost pick" data-tab="booking" data-value="Съёмка Reels">Записаться на Reels</button>
+          <button class="btn-ghost pick" data-tab="booking" data-value="Reels (от 1 500 ₽)">Записаться на Reels</button>
         </article>
 
         <article class="glass card">
           <div class="card-kicker">02 · Gastronomy</div>
           <div class="card-head">
             <h2 class="card-title">Фуд-съёмка</h2>
-            <span class="card-price">от 8 500 ₽</span>
+            <span class="card-price">от 2 000 ₽</span>
           </div>
-          <p class="card-desc">Съёмка для ресторанов, кофеен и локальных брендов: текстура, естественный свет, меню и кампании.</p>
+          <p class="card-desc">Кадры для ресторанов, кофеен и локальных брендов: текстура, свет и композиция.</p>
           <div class="meta-row">
-            <span class="meta-pill">Меню &amp; обложки</span>
-            <span class="meta-pill">Текстуры</span>
-            <span class="meta-pill">до 7 дней</span>
+            <span class="meta-pill">Меню</span>
+            <span class="meta-pill">Кампании</span>
           </div>
-          <button class="btn-ghost pick" data-tab="booking" data-value="Фуд-съёмка">Записаться на фуд-съёмку</button>
+          <button class="btn-ghost pick" data-tab="booking" data-value="Фуд-съёмка (от 2 000 ₽)">Записаться на фуд-съёмку</button>
         </article>
 
         <article class="glass card">
           <div class="card-kicker">03 · Object &amp; Still Life</div>
           <div class="card-head">
-            <h2 class="card-title">Предметная съёмка</h2>
-            <span class="card-price">от 7 500 ₽</span>
+            <h2 class="card-title">Предметная</h2>
+            <span class="card-price">от 2 000 ₽</span>
           </div>
-          <p class="card-desc">Камерный натюрморт и каталожные кадры для объектов дизайна, косметики, керамики и одежды.</p>
+          <p class="card-desc">Съёмка объектов, косметики, керамики и аксессуаров в матовом свете.</p>
           <div class="meta-row">
-            <span class="meta-pill">Камень · дерево · стекло</span>
-            <span class="meta-pill">Коммерция</span>
-            <span class="meta-pill">до 5 дней</span>
+            <span class="meta-pill">Каталог</span>
+            <span class="meta-pill">Детали</span>
           </div>
-          <button class="btn-ghost pick" data-tab="booking" data-value="Предметная съёмка">Записаться на предметную</button>
+          <button class="btn-ghost pick" data-tab="booking" data-value="Предметная (от 2 000 ₽)">Записаться на предметную</button>
         </article>
 
         <article class="glass card">
           <div class="card-kicker">04 · Intimate Archive</div>
           <div class="card-head">
-            <h2 class="card-title">Семейная съёмка</h2>
-            <span class="card-price">от 8 000 ₽</span>
+            <h2 class="card-title">Семейная</h2>
+            <span class="card-price">от 2 000 ₽</span>
           </div>
-          <p class="card-desc">Тихие, честные истории о близости и времени — дома, на прогулке или в минималистичном зале.</p>
+          <p class="card-desc">Тёплые, честные кадры о близости и времени — дома, в студии или на прогулке.</p>
           <div class="meta-row">
-            <span class="meta-pill">1.5–2 часа</span>
+            <span class="meta-pill">История</span>
             <span class="meta-pill">Живые эмоции</span>
-            <span class="meta-pill">до 10 дней</span>
           </div>
-          <button class="btn-ghost pick" data-tab="booking" data-value="Семейная съёмка">Записаться на семейную</button>
+          <button class="btn-ghost pick" data-tab="booking" data-value="Семейная (от 2 000 ₽)">Записаться на семейную</button>
+        </article>
+
+        <article class="glass card">
+          <div class="card-kicker">05 · Portrait</div>
+          <div class="card-head">
+            <h2 class="card-title">Индивидуальная</h2>
+            <span class="card-price">от 2 000 ₽</span>
+          </div>
+          <p class="card-desc">Персональная съёмка с подбором ракурсов, света и аккуратной обработкой.</p>
+          <div class="meta-row">
+            <span class="meta-pill">Портрет</span>
+            <span class="meta-pill">Editorial</span>
+          </div>
+          <button class="btn-ghost pick" data-tab="booking" data-value="Индивидуальная (от 2 000 ₽)">Записаться на индивидуальную</button>
         </article>
       </section>
 
@@ -614,26 +688,17 @@
             <h2 class="card-title">Сотрудничество</h2>
             <span class="card-price">B2B / Brand</span>
           </div>
-          <p class="card-desc">Открыт к долгосрочному визуальному сопровождению брендов, архитектурных пространств, гастропроектов и творческих команд.</p>
+          <p class="card-desc">Открыт к совместным проектам с брендами, пространствами, стилистами и креативными командами.</p>
           <div class="meta-row">
             <span class="meta-pill">Лукбуки</span>
-            <span class="meta-pill">Запуски коллекций</span>
+            <span class="meta-pill">Запуски</span>
             <span class="meta-pill">Контент-ретейнер</span>
           </div>
           <button class="btn-ghost pick" data-tab="booking" data-value="Сотрудничество / Контракт">Обсудить коллаборацию</button>
         </article>
-
-        <article class="glass card">
-          <div class="card-kicker">Formats</div>
-          <p class="card-desc" style="margin-bottom:0;">
-            • Арт-дирекшн съёмочного дня и подбор реквизита<br />
-            • Серии кадров и Reels для рекламных размещений<br />
-            • Индивидуальные условия по лицензированию прав
-          </p>
-        </article>
       </section>
 
-      <!-- 3. Сделать запись -->
+      <!-- 3. Запись -->
       <section class="panel" id="panel-booking">
         <form class="glass card" id="booking-form">
           <div class="card-kicker">Reservation</div>
@@ -645,12 +710,13 @@
           </div>
 
           <div class="field">
-            <label for="format">Направление</label>
+            <label for="format">Формат съёмки</label>
             <select id="format">
-              <option value="Съёмка Reels">Съёмка Reels</option>
-              <option value="Фуд-съёмка">Фуд-съёмка</option>
-              <option value="Предметная съёмка">Предметная съёмка</option>
-              <option value="Семейная съёмка">Семейная съёмка</option>
+              <option value="Reels (от 1 500 ₽)">Reels (от 1 500 ₽)</option>
+              <option value="Фуд-съёмка (от 2 000 ₽)">Фуд-съёмка (от 2 000 ₽)</option>
+              <option value="Предметная (от 2 000 ₽)">Предметная (от 2 000 ₽)</option>
+              <option value="Семейная (от 2 000 ₽)">Семейная (от 2 000 ₽)</option>
+              <option value="Индивидуальная (от 2 000 ₽)">Индивидуальная (от 2 000 ₽)</option>
               <option value="Сотрудничество / Контракт">Сотрудничество / Контракт</option>
             </select>
           </div>
@@ -661,17 +727,17 @@
           </div>
 
           <div class="field">
-            <label for="notes">Задача и детали</label>
-            <textarea id="notes" placeholder="Локация, объём кадров или роликов, ссылки на референсы"></textarea>
+            <label for="notes">Пожелания или локация</label>
+            <textarea id="notes" placeholder="Локация, объём кадров, референсы"></textarea>
           </div>
 
-          <button type="submit" class="btn-dark">Отправить в Telegram</button>
+          <button type="submit" class="btn-light">Отправить в Telegram</button>
           <button type="button" class="btn-ghost" id="copy-btn" style="margin-top:8px;">Скопировать заявку</button>
           <div class="status" id="status"></div>
         </form>
       </section>
 
-      <!-- 4. Видео / Reels -->
+      <!-- 4. Reels -->
       <section class="panel" id="panel-reels">
         <a class="glass reel-item" href="https://www.instagram.com/reel/DfNPLjFMgzx/?cnvx=MXhoYXhyMGFjZG9jdw==" target="_blank" rel="noopener noreferrer">
           <div>
@@ -710,14 +776,27 @@
   <script>
     const TG_USERNAME = "Alexslv0999";
     const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+    const flashEl = document.getElementById("flash");
 
     if (tg) {
       tg.ready();
       tg.expand();
-      if (tg.setHeaderColor) tg.setHeaderColor("#f6f4f0");
-      if (tg.setBackgroundColor) tg.setBackgroundColor("#f6f4f0");
+      if (tg.setHeaderColor) tg.setHeaderColor("#070709");
+      if (tg.setBackgroundColor) tg.setBackgroundColor("#070709");
     }
 
+    function fireFlash(mode = "subtle") {
+      flashEl.classList.remove("fire", "subtle");
+      void flashEl.offsetWidth;
+      flashEl.classList.add(mode);
+      if (tg && tg.HapticFeedback) {
+        tg.HapticFeedback.impactOccurred(mode === "fire" ? "heavy" : "light");
+      }
+    }
+
+    document.getElementById("trigger-flash").addEventListener("click", () => fireFlash("fire"));
+
+    setTimeout(() => fireFlash("fire"), 350);
     setTimeout(() => {
       document.getElementById("splash").classList.add("hide");
       document.getElementById("shell").classList.add("ready");
@@ -744,7 +823,7 @@
       Object.values(panels).forEach((p) => p.classList.remove("active"));
       panels[tab].classList.add("active");
 
-      if (tg && tg.HapticFeedback) tg.HapticFeedback.selectionChanged();
+      fireFlash("subtle");
     }
 
     segButtons.forEach((btn) => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
@@ -778,6 +857,7 @@
 
     document.getElementById("booking-form").addEventListener("submit", (e) => {
       e.preventDefault();
+      fireFlash("fire");
       const url = `https://t.me/${TG_USERNAME}?text=${encodeURIComponent(buildMessage())}`;
       if (tg && typeof tg.openTelegramLink === "function") {
         tg.openTelegramLink(url);
