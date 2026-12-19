@@ -7,22 +7,23 @@
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #070606;
-      --surface: #0f0d0c;
-      --gold: #d4af37;
-      --gold-light: #f3e2a2;
-      --gold-dark: #997622;
-      --gold-line: rgba(212, 175, 55, 0.38);
-      --gold-soft: rgba(212, 175, 55, 0.12);
-      --text: #f7f3e8;
-      --muted: #b3a78c;
-      --display: "Cinzel", "Cormorant Garamond", Georgia, serif;
-      --serif: "Cormorant Garamond", Georgia, serif;
+      --silk: #f7f3ee;
+      --cream: #efe8df;
+      --orange: #e85a1c;
+      --orange-deep: #c74712;
+      --espresso: #2e1b12;
+      --saddle: #6b4226;
+      --muted: #7a6658;
+      --border: rgba(46, 27, 18, 0.16);
+      --stitch: rgba(232, 90, 28, 0.32);
+      --card: rgba(255, 252, 248, 0.9);
+      --serif: "Cormorant Garamond", "Didot", Georgia, serif;
       --sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --spring: cubic-bezier(0.32, 0.72, 0, 1);
     }
 
     * {
@@ -35,189 +36,171 @@
     html, body {
       min-height: 100%;
       background:
-        radial-gradient(circle at 50% -15%, rgba(212, 175, 55, 0.18), transparent 52%),
-        radial-gradient(circle at 85% 85%, rgba(153, 118, 34, 0.12), transparent 45%),
-        var(--bg);
-      color: var(--text);
+        radial-gradient(circle at 85% 0%, rgba(232, 90, 28, 0.1), transparent 46%),
+        radial-gradient(circle at 0% 45%, rgba(107, 66, 38, 0.08), transparent 48%),
+        var(--silk);
+      color: var(--espresso);
       font-family: var(--sans);
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
     }
 
-    /* Греческий орнамент Greca (меандр) */
-    .greca-bar {
-      height: 12px;
-      width: 100%;
-      opacity: 0.72;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='12' viewBox='0 0 24 12'%3E%3Cpath d='M0 1h20v10H6V5h8v2H8v2h10V3H0' fill='none' stroke='%23d4af37' stroke-width='1.2'/%3E%3C/svg%3E");
-      background-repeat: repeat-x;
-      background-position: center;
-    }
-
-    /* Золотая вспышка при переключении */
-    .gold-flash {
-      position: fixed;
-      inset: 0;
-      z-index: 200;
-      pointer-events: none;
-      opacity: 0;
-      background: radial-gradient(circle at center, rgba(243, 226, 162, 0.85) 0%, rgba(212, 175, 55, 0.35) 55%, transparent 100%);
-    }
-
-    .gold-flash.fire {
-      animation: flashGold 0.55s var(--ease) forwards;
-    }
-
-    @keyframes flashGold {
-      0% { opacity: 0; }
-      14% { opacity: 0.85; }
-      100% { opacity: 0; }
+    /* Тонкая верхняя лента в стиле коробки Maison */
+    .ribbon {
+      height: 5px;
+      background: linear-gradient(90deg, var(--espresso) 0%, var(--orange) 50%, var(--espresso) 100%);
     }
 
     /* Приветственная заставка */
     .splash {
       position: fixed;
       inset: 0;
-      z-index: 150;
-      background: #070606;
+      z-index: 120;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 14px;
-      transition: opacity 0.65s var(--ease), visibility 0.65s;
+      gap: 12px;
+      background: var(--orange);
+      color: var(--espresso);
+      transition: opacity 0.65s var(--ease), transform 0.65s var(--ease), visibility 0.65s;
     }
 
     .splash.hide {
       opacity: 0;
+      transform: translateY(-100%);
       visibility: hidden;
       pointer-events: none;
     }
 
-    .medallion {
-      width: 92px;
-      height: 92px;
-      border-radius: 50%;
-      border: 1.5px solid var(--gold);
-      display: grid;
-      place-items: center;
-      position: relative;
-      box-shadow: 0 0 36px rgba(212, 175, 55, 0.25), inset 0 0 22px rgba(212, 175, 55, 0.14);
-    }
-
-    .medallion::before {
-      content: "";
-      position: absolute;
-      inset: 6px;
-      border-radius: 50%;
-      border: 1px dashed rgba(212, 175, 55, 0.65);
-    }
-
-    .medallion span {
-      font-family: var(--display);
-      font-size: 28px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--gold-dark));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .splash-title {
-      font-family: var(--display);
-      font-size: 30px;
-      letter-spacing: 0.34em;
-      background: linear-gradient(135deg, var(--gold-light), var(--gold));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .splash-sub {
-      font-size: 10px;
-      letter-spacing: 0.36em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-
-    /* Каркас */
-    .shell {
-      max-width: 580px;
-      margin: 0 auto;
-      padding: calc(14px + env(safe-area-inset-top)) 16px calc(114px + env(safe-area-inset-bottom));
-    }
-
-    .hero {
-      background: linear-gradient(180deg, rgba(20, 17, 13, 0.92), rgba(11, 9, 8, 0.96));
-      border: 1px solid var(--gold-line);
-      padding: 0 0 22px;
-      margin-bottom: 14px;
-      position: relative;
-      overflow: hidden;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
-    }
-
-    .hero-inner {
-      padding: 20px 20px 0;
+    .splash-frame {
+      padding: 26px 38px;
+      border: 1.5px solid var(--espresso);
+      outline: 1px solid rgba(46, 27, 18, 0.45);
+      outline-offset: 6px;
       text-align: center;
     }
 
-    .hero-eyebrow {
+    .splash-eyebrow {
       font-size: 10px;
-      letter-spacing: 0.38em;
+      letter-spacing: 0.34em;
       text-transform: uppercase;
-      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .splash-brand {
+      font-family: var(--serif);
+      font-size: 40px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      line-height: 1;
+    }
+
+    .splash-sub {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 15px;
+      margin-top: 6px;
+    }
+
+    /* Контейнер */
+    .shell {
+      max-width: 580px;
+      margin: 0 auto;
+      padding: calc(16px + env(safe-area-inset-top)) 16px calc(114px + env(safe-area-inset-bottom));
+    }
+
+    /* Шапка */
+    .header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 24px 22px 22px;
+      text-align: center;
+      position: relative;
+      margin-bottom: 16px;
+      box-shadow: 0 12px 28px rgba(46, 27, 18, 0.05);
+    }
+
+    .header::after {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border: 1px dashed var(--stitch);
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      font-size: 10px;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--orange-deep);
       margin-bottom: 10px;
     }
 
     .brand {
-      font-family: var(--display);
-      font-size: 40px;
-      font-weight: 600;
-      letter-spacing: 0.22em;
-      line-height: 1.05;
-      background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 52%, var(--gold-dark) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      margin-bottom: 8px;
+      font-family: var(--serif);
+      font-size: 46px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      line-height: 0.98;
+      color: var(--espresso);
+    }
+
+    .divider {
+      width: 48px;
+      height: 1.5px;
+      background: var(--orange);
+      margin: 12px auto 10px;
     }
 
     .tagline {
       font-family: var(--serif);
       font-style: italic;
-      font-size: 17px;
+      font-size: 16px;
       color: var(--muted);
     }
 
     /* Вкладки */
     .tabs {
+      position: relative;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      border: 1px solid var(--gold-line);
-      background: var(--surface);
-      margin-bottom: 14px;
+      background: var(--cream);
+      border: 1px solid var(--border);
+      padding: 4px;
+      margin-bottom: 16px;
+    }
+
+    .thumb {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      left: 4px;
+      width: calc((100% - 8px) / 4);
+      background: var(--espresso);
+      transition: transform 0.42s var(--spring);
+      pointer-events: none;
     }
 
     .tab {
+      position: relative;
+      z-index: 1;
       background: none;
       border: none;
-      border-right: 1px solid rgba(212, 175, 55, 0.16);
-      color: var(--muted);
-      padding: 13px 4px;
-      font-family: var(--display);
-      font-size: 10px;
+      padding: 11px 4px;
+      font-size: 10.5px;
       letter-spacing: 0.14em;
       text-transform: uppercase;
+      color: var(--saddle);
       cursor: pointer;
-      transition: background 0.25s ease, color 0.25s ease;
-    }
-
-    .tab:last-child {
-      border-right: none;
+      transition: color 0.25s ease;
     }
 
     .tab.active {
-      background: linear-gradient(135deg, rgba(212, 175, 55, 0.24), rgba(153, 118, 34, 0.14));
-      color: var(--gold-light);
+      color: var(--silk);
+      font-weight: 500;
     }
 
     /* Секции */
@@ -229,27 +212,36 @@
 
     .panel.active {
       display: flex;
-      animation: fadeUp 0.4s var(--ease) both;
+      animation: silkIn 0.46s var(--spring) both;
     }
 
-    @keyframes fadeUp {
+    @keyframes silkIn {
       from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
     .card {
-      background: linear-gradient(180deg, rgba(20, 17, 13, 0.94), rgba(12, 10, 9, 0.96));
-      border: 1px solid var(--gold-line);
-      padding: 18px 20px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 20px;
       position: relative;
+      box-shadow: 0 8px 22px rgba(46, 27, 18, 0.04);
     }
 
-    .card::before {
+    .card::after {
       content: "";
       position: absolute;
       inset: 5px;
-      border: 1px solid rgba(212, 175, 55, 0.14);
+      border: 1px dashed rgba(46, 27, 18, 0.1);
       pointer-events: none;
+    }
+
+    .card-kicker {
+      font-size: 9.5px;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--orange-deep);
+      margin-bottom: 6px;
     }
 
     .row {
@@ -257,86 +249,116 @@
       justify-content: space-between;
       align-items: baseline;
       gap: 12px;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
 
     .title {
-      font-family: var(--display);
-      font-size: 20px;
+      font-family: var(--serif);
+      font-size: 27px;
       font-weight: 500;
-      letter-spacing: 0.08em;
-      color: var(--gold-light);
+      color: var(--espresso);
+      line-height: 1.05;
     }
 
     .price {
-      font-family: var(--display);
-      font-size: 13px;
-      letter-spacing: 0.08em;
-      color: var(--gold);
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--orange-deep);
       white-space: nowrap;
     }
 
     .desc {
-      font-size: 13px;
+      font-size: 13.5px;
+      line-height: 1.58;
       color: var(--muted);
-      line-height: 1.6;
       margin-bottom: 14px;
+      position: relative;
+      z-index: 1;
     }
 
     .btn-outline {
+      position: relative;
+      z-index: 1;
       width: 100%;
-      padding: 11px 14px;
+      padding: 12px 14px;
       background: transparent;
-      border: 1px solid var(--gold);
-      color: var(--gold-light);
-      font-family: var(--display);
-      font-size: 10.5px;
-      letter-spacing: 0.24em;
+      color: var(--espresso);
+      border: 1px solid var(--espresso);
+      font-size: 11px;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
       cursor: pointer;
-      transition: background 0.22s ease, color 0.22s ease;
+      transition: background 0.25s ease, color 0.25s ease;
     }
 
     .btn-outline:active {
-      background: var(--gold-soft);
+      background: var(--espresso);
+      color: var(--silk);
     }
 
-    .btn-gold {
+    .btn-orange {
+      position: relative;
+      z-index: 1;
       width: 100%;
       padding: 14px 16px;
-      background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 52%, var(--gold-dark) 100%);
-      border: none;
-      color: #141008;
-      font-family: var(--display);
+      background: var(--orange);
+      color: #fff;
+      border: 1px solid var(--orange-deep);
       font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.24em;
+      font-weight: 600;
+      letter-spacing: 0.22em;
       text-transform: uppercase;
       cursor: pointer;
+      transition: background 0.2s ease, transform 0.2s var(--spring);
     }
 
+    .btn-orange:active {
+      transform: scale(0.985);
+      background: var(--orange-deep);
+    }
+
+    /* Reels */
     .reel-card {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 16px 20px;
+      padding: 18px 20px;
       text-decoration: none;
-      color: var(--text);
-      background: linear-gradient(180deg, rgba(20, 17, 13, 0.94), rgba(12, 10, 9, 0.96));
-      border: 1px solid var(--gold-line);
+      color: var(--espresso);
+      background: var(--card);
+      border: 1px solid var(--border);
+      position: relative;
     }
 
+    .reel-card::after {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border: 1px dashed rgba(232, 90, 28, 0.24);
+      pointer-events: none;
+    }
+
+    .reel-cta {
+      font-size: 10.5px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--orange-deep);
+    }
+
+    /* Форма */
     .field {
-      margin-bottom: 12px;
+      position: relative;
+      z-index: 1;
+      margin-bottom: 13px;
     }
 
     .field label {
       display: block;
-      font-family: var(--display);
-      font-size: 9.5px;
+      font-size: 10px;
       letter-spacing: 0.22em;
       text-transform: uppercase;
-      color: var(--gold);
+      color: var(--saddle);
       margin-bottom: 6px;
     }
 
@@ -344,24 +366,32 @@
     .field select,
     .field textarea {
       width: 100%;
-      padding: 12px 14px;
-      border: 1px solid var(--gold-line);
-      background: #090807;
-      color: var(--text);
+      padding: 12px 13px;
+      border: 1px solid var(--border);
+      background: #fffdfb;
+      color: var(--espresso);
       font-size: 14px;
       font-family: var(--sans);
       outline: none;
     }
 
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--orange);
+    }
+
     .field textarea {
-      min-height: 78px;
+      min-height: 82px;
       resize: vertical;
     }
 
     .status {
+      position: relative;
+      z-index: 1;
       margin-top: 10px;
       font-size: 12px;
-      color: var(--gold-light);
+      color: var(--orange-deep);
       min-height: 16px;
     }
 
@@ -372,21 +402,21 @@
       right: 0;
       bottom: calc(12px + env(safe-area-inset-bottom));
       padding: 0 16px;
-      z-index: 40;
+      z-index: 30;
       pointer-events: none;
     }
 
     .dock {
       max-width: 548px;
       margin: 0 auto;
+      background: var(--espresso);
+      border: 1px solid var(--orange);
+      padding: 6px;
       display: grid;
       grid-template-columns: 1fr auto;
-      gap: 8px;
-      padding: 6px;
-      background: rgba(11, 9, 8, 0.95);
-      border: 1px solid var(--gold);
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.75);
+      gap: 6px;
       pointer-events: auto;
+      box-shadow: 0 14px 32px rgba(46, 27, 18, 0.28);
     }
 
     .dock-link {
@@ -395,117 +425,127 @@
       justify-content: center;
       padding: 13px 16px;
       text-decoration: none;
-      font-family: var(--display);
       font-size: 10.5px;
       letter-spacing: 0.22em;
       text-transform: uppercase;
     }
 
     .dock-main {
-      background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--gold-dark));
-      color: #141008;
-      font-weight: 700;
+      background: var(--orange);
+      color: #fff;
+      font-weight: 600;
     }
 
     .dock-alt {
-      border: 1px solid var(--gold-line);
-      color: var(--gold-light);
+      background: transparent;
+      color: var(--silk);
+      border: 1px solid rgba(247, 243, 238, 0.28);
     }
   </style>
 </head>
 <body>
-  <div class="gold-flash" id="gold-flash" aria-hidden="true"></div>
+  <div class="ribbon"></div>
 
-  <!-- Заставка -->
+  <!-- Заставка в фирменном оранжевом Maison -->
   <div class="splash" id="splash">
-    <div class="medallion"><span>AS</span></div>
-    <div class="splash-title">ALEX SLV</div>
-    <div class="splash-sub">Maison de Photographie</div>
+    <div class="splash-frame">
+      <div class="splash-eyebrow">Maison de Photographie</div>
+      <div class="splash-brand">ALEX SLV</div>
+      <div class="splash-sub">Édition 2026</div>
+    </div>
   </div>
 
   <div class="shell">
-    <header class="hero">
-      <div class="greca-bar"></div>
-      <div class="hero-inner">
-        <div class="hero-eyebrow">Atelier · Visual · Gold</div>
-        <h1 class="brand">ALEX SLV</h1>
-        <p class="tagline">Роскошь контраста, геометрия кадра и внимание к каждой детали.</p>
-      </div>
+    <header class="header">
+      <div class="eyebrow">164 · SARATOV · PH</div>
+      <h1 class="brand">ALEX SLV</h1>
+      <div class="divider"></div>
+      <p class="tagline>PHOTOGRAPHER</p>
     </header>
 
-    <nav class="tabs" role="tablist">
-      <button class="tab active" data-tab="prices">Прайс</button>
-      <button class="tab" data-tab="collab">Партнёрам</button>
-      <button class="tab" data-tab="booking">Запись</button>
-      <button class="tab" data-tab="reels">Reels</button>
-    </nav>
+    <div class="tabs" role="tablist">
+      <div class="thumb" id="thumb"></div>
+      <button class="tab active" data-index="0" data-tab="prices">Прайс</button>
+      <button class="tab" data-index="1" data-tab="collab">Партнёрам</button>
+      <button class="tab" data-index="2" data-tab="booking">Запись</button>
+      <button class="tab" data-index="3" data-tab="reels">Reels</button>
+    </div>
 
     <main>
       <!-- Прайс -->
       <section class="panel active" id="panel-prices">
         <article class="card">
+          <div class="card-kicker">Collection I · Motion</div>
           <div class="row">
             <h2 class="title">Reels</h2>
             <span class="price">от 1 500 ₽</span>
           </div>
-          <p class="desc">Вертикальный формат с выверенным ритмом, светом и динамичным монтажом.</p>
-          <button class="btn-outline pick" data-val="Reels (от 1 500 ₽)">Записаться</button>
+          <p class="desc">Вертикальные видео-эскизы с выверенным светом, ритмом и аккуратным монтажом.</p>
+          <button class="btn-outline pick" data-val="Reels (от 1 500 ₽)">Забронировать</button>
         </article>
 
         <article class="card">
+          <div class="card-kicker">Collection II · Art de la Table</div>
           <div class="row">
             <h2 class="title">Фуд-съёмка</h2>
             <span class="price">от 2 000 ₽</span>
           </div>
-          <p class="desc">Гастрономическая эстетика блюд, напитков и сервировки для меню и кампаний.</p>
-          <button class="btn-outline pick" data-val="Фуд-съёмка (от 2 000 ₽)">Записаться</button>
+          <p class="desc">Гастрономическая эстетика, игра фактур и естественный свет для меню и публикаций.</p>
+          <button class="btn-outline pick" data-val="Фуд-съёмка (от 2 000 ₽)">Забронировать</button>
         </article>
 
         <article class="card">
+          <div class="card-kicker">Collection III · Objets</div>
           <div class="row">
             <h2 class="title">Предметная съёмка</h2>
             <span class="price">от 2 000 ₽</span>
           </div>
-          <p class="desc">Камерная подача объектов, фактур и брендовых изделий в золотом контрасте.</p>
-          <button class="btn-outline pick" data-val="Предметная съёмка (от 2 000 ₽)">Записаться</button>
+          <p class="desc">Классическая предметная съёмка для брендов, аксессуаров и объектов дизайна.</p>
+          <button class="btn-outline pick" data-val="Предметная съёмка (от 2 000 ₽)">Забронировать</button>
         </article>
 
         <article class="card">
+          <div class="card-kicker">Collection IV · Famille</div>
           <div class="row">
             <h2 class="title">Семейная съёмка</h2>
             <span class="price">от 2 000 ₽</span>
           </div>
-          <p class="desc">Памятные портреты близких с акцентом на тепло, стиль и композицию.</p>
-          <button class="btn-outline pick" data-val="Семейная съёмка (от 2 000 ₽)">Записаться</button>
+          <p class="desc">Тёплые, сдержанные и честные серии для семейного архива.</p>
+          <button class="btn-outline pick" data-val="Семейная съёмка (от 2 000 ₽)">Забронировать</button>
         </article>
 
         <article class="card">
+          <div class="card-kicker">Collection V · Portrait</div>
           <div class="row">
             <h2 class="title">Индивидуальная</h2>
             <span class="price">от 2 000 ₽</span>
           </div>
-          <p class="desc">Редакционный портрет с драматическим светом и выверенной ретушью.</p>
-          <button class="btn-outline pick" data-val="Индивидуальная (от 2 000 ₽)">Записаться</button>
+          <p class="desc">Портретная сессия с акцентом на осанку, характер и свет.</p>
+          <button class="btn-outline pick" data-val="Индивидуальная (от 2 000 ₽)">Забронировать</button>
         </article>
       </section>
 
       <!-- Сотрудничество -->
       <section class="panel" id="panel-collab">
         <article class="card">
+          <div class="card-kicker">Maison · Partenariat</div>
           <div class="row">
             <h2 class="title">Сотрудничество</h2>
-            <span class="price">B2B / Brands</span>
+            <span class="price">B2B</span>
           </div>
           <p class="desc">
-            Визуальное сопровождение ресторанов, бутиков и брендов, рекламные серии и долгосрочные контракты.
+            Открыт к совместным проектам с брендами, ресторанами, локальными ателье и творческими командами. Формат, объём съёмки и условия обсуждаются индивидуально.
           </p>
-          <button class="btn-outline pick" data-val="Сотрудничество">Обсудить проект</button>
+          <button class="btn-outline pick" data-val="Сотрудничество">Обсудить сотрудничество</button>
         </article>
       </section>
 
       <!-- Запись -->
       <section class="panel" id="panel-booking">
         <form class="card" id="booking-form">
+          <div class="card-kicker">Réservation</div>
+          <h2 class="title" style="margin-bottom:14px;">Сделать запись</h2>
+
           <div class="field">
             <label for="name">Имя</label>
             <input id="name" type="text" placeholder="Ваше имя" required />
@@ -527,9 +567,10 @@
           </div>
           <div class="field">
             <label for="notes">Детали</label>
-            <textarea id="notes" placeholder="Локация, пожелания или ссылка на референс"></textarea>
+            <textarea id="notes" placeholder="Локация, пожелания, референсы"></textarea>
           </div>
-          <button type="submit" class="btn-gold">Отправить в Telegram</button>
+
+          <button type="submit" class="btn-orange">Отправить в Telegram</button>
           <div class="status" id="status"></div>
         </form>
       </section>
@@ -538,24 +579,26 @@
       <section class="panel" id="panel-reels">
         <a class="reel-card" href="https://www.instagram.com/reel/DfNPLjFMgzx/?cnvx=MXhoYXhyMGFjZG9jdw==" target="_blank" rel="noopener noreferrer">
           <div>
-            <div class="title" style="font-size:18px;">Reel I</div>
-            <div class="desc" style="margin:0;">DfNPLjFMgzx</div>
+            <div class="card-kicker">Film 01</div>
+            <div class="title" style="font-size:23px;">DfNPLjFMgzx</div>
           </div>
-          <span class="price">Открыть ↗</span>
+          <span class="reel-cta">Смотреть ↗</span>
         </a>
+
         <a class="reel-card" href="https://www.instagram.com/reel/DeUyv7muXDJ/?jplx=MXZ3YXgyajA3MHRjYg==" target="_blank" rel="noopener noreferrer">
           <div>
-            <div class="title" style="font-size:18px;">Reel II</div>
-            <div class="desc" style="margin:0;">DeUyv7muXDJ</div>
+            <div class="card-kicker">Film 02</div>
+            <div class="title" style="font-size:23px;">DeUyv7muXDJ</div>
           </div>
-          <span class="price">Открыть ↗</span>
+          <span class="reel-cta">Смотреть ↗</span>
         </a>
+
         <a class="reel-card" href="https://www.instagram.com/reel/CyS2MYRo16E/?hvrq=MTVxdDI2am1maXFrcw==" target="_blank" rel="noopener noreferrer">
           <div>
-            <div class="title" style="font-size:18px;">Reel III</div>
-            <div class="desc" style="margin:0;">CyS2MYRo16E</div>
+            <div class="card-kicker">Film 03</div>
+            <div class="title" style="font-size:23px;">CyS2MYRo16E</div>
           </div>
-          <span class="price">Открыть ↗</span>
+          <span class="reel-cta">Смотреть ↗</span>
         </a>
       </section>
     </main>
@@ -574,23 +617,15 @@
     if (tg) {
       tg.ready();
       tg.expand();
-      if (tg.setHeaderColor) tg.setHeaderColor("#070606");
-      if (tg.setBackgroundColor) tg.setBackgroundColor("#070606");
-    }
-
-    const flashEl = document.getElementById("gold-flash");
-    function flashGold() {
-      flashEl.classList.remove("fire");
-      void flashEl.offsetWidth;
-      flashEl.classList.add("fire");
-      if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred("light");
+      if (tg.setHeaderColor) tg.setHeaderColor("#f7f3ee");
+      if (tg.setBackgroundColor) tg.setBackgroundColor("#f7f3ee");
     }
 
     setTimeout(() => {
       document.getElementById("splash").classList.add("hide");
-      flashGold();
-    }, 1050);
+    }, 1150);
 
+    const thumb = document.getElementById("thumb");
     const tabs = document.querySelectorAll(".tab");
     const panels = {
       prices: document.getElementById("panel-prices"),
@@ -600,9 +635,14 @@
     };
 
     function switchTab(name) {
-      tabs.forEach((t) => t.classList.toggle("active", t.dataset.tab === name));
-      Object.entries(panels).forEach(([key, el]) => el.classList.toggle("active", key === name));
-      flashGold();
+      const btn = Array.from(tabs).find((t) => t.dataset.tab === name);
+      if (!btn) return;
+      thumb.style.transform = `translateX(${Number(btn.dataset.index) * 100}%)`;
+      tabs.forEach((t) => t.classList.remove("active"));
+      btn.classList.add("active");
+      Object.values(panels).forEach((p) => p.classList.remove("active"));
+      panels[name].classList.add("active");
+      if (tg && tg.HapticFeedback) tg.HapticFeedback.selectionChanged();
     }
 
     tabs.forEach((t) => t.addEventListener("click", () => switchTab(t.dataset.tab)));
@@ -617,9 +657,8 @@
 
     document.getElementById("booking-form").addEventListener("submit", (e) => {
       e.preventDefault();
-      flashGold();
       const text = [
-        "ALEX SLV — Заявка",
+        "ALEX SLV — Запись",
         `Имя: ${document.getElementById("name").value.trim()}`,
         `Формат: ${formatEl.value}`,
         `Дата: ${document.getElementById("date").value}`,
@@ -628,7 +667,7 @@
       const url = `https://t.me/${TG_USERNAME}?text=${encodeURIComponent(text)}`;
       if (tg && typeof tg.openTelegramLink === "function") tg.openTelegramLink(url);
       else window.open(url, "_blank", "noopener,noreferrer");
-      document.getElementById("status").textContent = "Заявка открыта в Telegram.";
+      document.getElementById("status").textContent = "Открыт диалог с заявкой в Telegram.";
     });
   </script>
 </body>
